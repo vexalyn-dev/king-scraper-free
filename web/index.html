@@ -1,0 +1,2012 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>King Scraper | Skill Web Scraping Node.js untuk Agen AI - /King-Scraper</title>
+<meta name="description" content="Skill scraping Node.js untuk agen AI. Recon, bypass Turnstile dan Cloudflare, signature API, HLS, verifikasi live. Free di GitHub, premium via WhatsApp.">
+<meta name="theme-color" content="#07060c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='1' y='1' width='38' height='38' rx='11' fill='%2317102c'/%3E%3Crect x='16.7' y='6.6' width='6.6' height='10.2' rx='3.3' fill='%23d9c8ff'/%3E%3Cpath d='M16.3 16.4h7.4L32 29.1H8L16.3 16.4Z' fill='%23d9c8ff' stroke='%23d9c8ff' stroke-width='2.6' stroke-linejoin='round'/%3E%3Cpath d='M10.7 30.1H29.3A1.5 1.5 0 0 1 30.8 31.6V32.2A1.5 1.5 0 0 1 29.3 33.7H22.4L20 31.2L17.6 33.7H10.7A1.5 1.5 0 0 1 9.2 32.2V31.6A1.5 1.5 0 0 1 10.7 30.1Z' fill='%23ffffff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js");</script>
+<style>
+:root {
+  --bg: #07060c;
+  --bg-soft: #0b0914;
+  --surface: #110e1c;
+  --surface-2: #171226;
+  --surface-3: #0d0a16;
+  --line: rgba(196, 168, 255, 0.14);
+  --line-soft: rgba(255, 255, 255, 0.07);
+  --border-strong: #6f5f96;
+  --text: #f4f0fd;
+  --text-soft: #cfc8e2;
+  --text-muted: #a8a1bd;
+  --accent: #a678ff;
+  --accent-soft: #d9c8ff;
+  --accent-strong: #7c4dff;
+  --btn: #6a3de0;
+  --btn-hover: #7a4ff0;
+  --btn-active: #683bd9;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-2xl: 28px;
+  --font: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  --shadow-float: 0 24px 60px -30px rgba(0, 0, 0, 0.9);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; interpolate-size: allow-keywords; }
+section[id] { scroll-margin-top: 86px; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: clip;
+  padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(900px 520px at 78% -8%, rgba(124, 77, 255, 0.22), transparent 65%),
+    radial-gradient(700px 480px at 8% 34%, rgba(106, 61, 224, 0.1), transparent 70%),
+    linear-gradient(180deg, #07060c 0%, #08070e 55%, #06050a 100%);
+  pointer-events: none;
+}
+img, svg { display: block; }
+a { color: inherit; text-decoration: none; }
+button, summary, a[href] { cursor: pointer; }
+h1, h2, h3, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+code { font-family: var(--mono); }
+:focus-visible { outline: 2px solid #eadfff; outline-offset: 3px; border-radius: 4px; }
+::selection { background: rgba(166, 120, 255, 0.35); color: #fff; }
+
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.icon { width: 20px; height: 20px; flex: none; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: absolute; left: 16px; top: -80px; z-index: 100;
+  padding: 12px 18px; border-radius: var(--radius-md);
+  background: #f4f0fd; color: #140b26; font-weight: 700;
+}
+.skip-link:focus { top: 16px; }
+.container { width: 100%; max-width: 1180px; margin: 0 auto; padding-inline: clamp(18px, 4vw, 32px); }
+
+/* Buttons */
+.btn {
+  position: relative; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 48px; padding: 0 22px; border-radius: var(--radius-md);
+  border: 1px solid transparent; font: inherit; font-size: 0.95rem; font-weight: 700;
+  line-height: 1.2; text-align: center; transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease), box-shadow 0.25s ease;
+}
+.btn .icon { width: 18px; height: 18px; }
+.btn-primary { background: var(--btn); color: #fff; box-shadow: 0 8px 24px -12px rgba(124, 77, 255, 0.7); }
+.btn-primary::after {
+  content: ""; position: absolute; inset: 0; width: 45%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.28) 50%, transparent 80%);
+  transform: translateX(-160%) skewX(-18deg); pointer-events: none;
+}
+.btn-primary:hover { background: var(--btn-hover); transform: translateY(-2px); box-shadow: 0 14px 30px -12px rgba(124, 77, 255, 0.85); }
+.btn-primary:hover::after { transform: translateX(320%) skewX(-18deg); transition: transform 0.65s var(--ease); }
+.btn-primary:active { background: var(--btn-active); transform: translateY(0); }
+.btn-secondary { background: transparent; color: var(--text); border-color: var(--border-strong); }
+.btn-secondary:hover { background: rgba(166, 120, 255, 0.1); border-color: var(--accent); transform: translateY(-1px); }
+.btn-secondary:active { transform: translateY(0); }
+.btn-block { width: 100%; }
+
+/* Shared section bits */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent-soft);
+}
+.eyebrow .icon { width: 15px; height: 15px; color: var(--accent); }
+.section-title {
+  margin-top: 14px; font-size: clamp(1.9rem, 3.6vw, 3rem); line-height: 1.08;
+  letter-spacing: -0.03em; font-weight: 800; text-wrap: balance;
+}
+.section-lead { color: var(--text-soft); font-size: 1rem; line-height: 1.7; }
+.accent-text { color: var(--accent-soft); }
+.mono { font-family: var(--mono); font-size: 0.86em; color: var(--accent-soft); background: rgba(166, 120, 255, 0.1); border: 1px solid rgba(166, 120, 255, 0.18); padding: 1px 6px; border-radius: 6px; }
+
+/* Header */
+.site-header {
+  position: sticky; top: 0; z-index: 40;
+  padding-top: 0;
+  pointer-events: none;
+  transition: padding-top 0.45s var(--ease);
+}
+.site-header.is-scrolled { padding-top: 12px; }
+.header-inner {
+  position: relative; pointer-events: auto;
+  display: flex; align-items: center; gap: 18px;
+  padding-block: 18px;
+  border: 1px solid transparent;
+  border-bottom-color: var(--line-soft);
+  border-radius: 0;
+  background: rgba(7, 6, 12, 0.45);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition:
+    max-width 0.5s var(--ease),
+    padding 0.45s var(--ease),
+    border-radius 0.45s var(--ease),
+    border-color 0.35s ease,
+    background-color 0.35s ease,
+    box-shadow 0.45s var(--ease);
+}
+.site-header.is-scrolled .header-inner {
+  max-width: min(1140px, calc(100% - 32px));
+  padding: 8px 16px 8px 20px;
+  border-radius: 999px;
+  border-color: rgba(196, 168, 255, 0.22);
+  background: rgba(13, 10, 22, 0.78);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  box-shadow:
+    0 20px 44px -18px rgba(0, 0, 0, 0.9),
+    0 0 40px -20px rgba(124, 77, 255, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.header-inner::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(240px circle at var(--hx, 50%) 0%, rgba(217, 200, 255, 0.18), transparent 72%);
+  opacity: 0; transition: opacity 0.3s ease;
+}
+.site-header.is-scrolled .header-inner:hover::before { opacity: 1; }
+.header-inner::after {
+  content: ""; position: absolute; left: 28px; right: 28px; bottom: -1px; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(217, 200, 255, 0.7), transparent);
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-progress, 0));
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.site-header.is-scrolled .header-inner::after { opacity: 0.7; }
+.brand { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 11px; min-height: 44px; }
+.brand-mark { width: 34px; height: 34px; color: var(--accent); filter: drop-shadow(0 4px 14px rgba(124, 77, 255, 0.45)); transition: transform 0.3s var(--ease); }
+.brand:hover .brand-mark { transform: rotate(-6deg) scale(1.06); }
+.brand-name { font-size: 1.06rem; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
+.brand-slash { color: var(--accent-soft); font-weight: 700; }
+.site-nav {
+  position: relative; z-index: 1;
+  display: flex; align-items: center; gap: 2px; margin-left: auto;
+  padding: 4px; border-radius: 999px;
+}
+.nav-pill {
+  position: absolute; top: 4px; left: 0; height: calc(100% - 8px); width: var(--pill-w, 0px);
+  border-radius: 999px; pointer-events: none; z-index: 0; opacity: 0;
+  background: linear-gradient(180deg, rgba(166, 120, 255, 0.24) 0%, rgba(124, 77, 255, 0.12) 100%);
+  border: 1px solid rgba(196, 168, 255, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 6px 20px -8px rgba(124, 77, 255, 0.65);
+  transform: translateX(var(--pill-x, 0px));
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease;
+}
+.nav-pill.is-ready { opacity: 1; }
+.site-nav a {
+  position: relative; z-index: 1; display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px;
+  border-radius: 999px; font-size: 0.88rem; font-weight: 600; color: var(--text-soft);
+  transition: color 0.22s ease; white-space: nowrap;
+}
+.site-nav a:hover, .site-nav a.is-active { color: #fff; }
+.header-tagline {
+  position: relative; z-index: 1;
+  display: none; margin-left: 14px; padding-left: 20px; border-left: 1px solid var(--line);
+  font-size: 0.66rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+  line-height: 1.55; text-align: right; color: var(--text-muted); white-space: nowrap;
+  transition: opacity 0.3s ease, max-width 0.4s var(--ease), margin 0.4s var(--ease), padding 0.4s var(--ease);
+}
+.site-header.is-scrolled .header-tagline {
+  opacity: 0; max-width: 0; margin-left: 0; padding-left: 0; border-left-color: transparent; overflow: hidden;
+}
+.menu-toggle {
+  display: none; margin-left: auto; width: 46px; height: 46px; align-items: center; justify-content: center;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border-strong); border-radius: var(--radius-md);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.menu-toggle:hover { border-color: var(--accent); background: var(--surface-2); }
+.menu-toggle[aria-expanded="true"] { border-color: var(--accent); background: var(--surface-2); }
+.hamburger { position: relative; display: block; width: 22px; height: 14px; }
+.hamburger-line {
+  position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px;
+  background: currentColor; transform-origin: center;
+  transition: transform 0.4s var(--ease), opacity 0.26s ease 0.12s;
+}
+.hamburger-line:nth-child(1) { top: 0; }
+.hamburger-line:nth-child(2) { top: 6px; }
+.hamburger-line:nth-child(3) { top: 12px; }
+.menu-toggle[aria-expanded="true"] .hamburger-line { transition: transform 0.4s var(--ease) 0.12s, opacity 0.22s ease; }
+.menu-toggle[aria-expanded="true"] .hamburger-line:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] .hamburger-line:nth-child(2) { opacity: 0; transform: translateX(12px) scaleX(0.35); }
+.menu-toggle[aria-expanded="true"] .hamburger-line:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+.mobile-nav { pointer-events: auto; border-top: 1px solid var(--line); background: rgba(10, 8, 19, 0.95); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); padding: 8px clamp(18px, 4vw, 32px) 18px; }
+.site-header.is-scrolled .mobile-nav { margin: 8px 16px 0; border-radius: 20px; border: 1px solid var(--line); box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.9); }
+.mobile-nav a {
+  display: flex; align-items: center; min-height: 48px; padding: 0 6px;
+  border-bottom: 1px solid var(--line-soft); font-size: 0.98rem; font-weight: 600; color: var(--text-soft);
+}
+.mobile-nav a:last-child { border-bottom: 0; }
+.mobile-nav a:hover { color: #fff; }
+.mobile-nav .mobile-cta { margin-top: 12px; border-bottom: 0; }
+
+/* Hero */
+.hero { position: relative; overflow: clip; }
+.hero::before {
+  content: ""; position: absolute; inset: -10% -20% auto auto; width: 70vw; height: 120%;
+  background: linear-gradient(118deg, transparent 0%, rgba(166, 120, 255, 0.07) 32%, transparent 32.4%, transparent 46%, rgba(196, 168, 255, 0.06) 46.4%, transparent 46.8%, transparent 58%, rgba(124, 77, 255, 0.08) 58.3%, transparent 58.7%);
+  transform: rotate(-4deg); pointer-events: none;
+}
+.hero-grid {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  gap: clamp(24px, 5vw, 56px); align-items: center;
+  padding-block: clamp(44px, 6vw, 84px) clamp(36px, 4vw, 56px);
+}
+.hero-kicker { display: inline-flex; align-items: center; gap: 9px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent-soft); }
+.hero-kicker .icon { width: 17px; height: 17px; color: var(--accent); }
+.hero-title {
+  margin: 16px 0 20px; font-size: clamp(3.3rem, 8.6vw, 7rem); line-height: 0.9;
+  letter-spacing: -0.045em; font-weight: 800; font-style: italic;
+}
+.hero-title .title-row { display: flex; align-items: center; gap: clamp(10px, 1.4vw, 18px); }
+.hero-title .grad-silver {
+  background: linear-gradient(180deg, #ffffff 8%, #d6d1e3 52%, #9790ab 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  padding-right: 0.06em; padding-bottom: 0.2em; margin-right: -0.04em; margin-bottom: -0.2em;
+}
+.hero-title .grad-violet {
+  display: block;
+  background: linear-gradient(100deg, #e3d4ff 0%, #b58bff 42%, #8758ff 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  padding-right: 0.08em; padding-bottom: 0.18em; margin-bottom: -0.18em;
+}
+.title-crown { width: clamp(34px, 4.6vw, 62px); height: auto; color: var(--accent); flex: none; filter: drop-shadow(0 8px 20px rgba(124, 77, 255, 0.5)); transform: translateY(2px); }
+.hero-desc { max-width: 46ch; color: var(--text-soft); font-size: clamp(1.02rem, 1.35vw, 1.18rem); line-height: 1.68; }
+.hero-features { display: grid; gap: 14px; margin: 30px 0 32px; }
+.hero-features li { display: flex; align-items: flex-start; gap: 14px; }
+.feature-icon {
+  display: grid; place-items: center; width: 46px; height: 46px; flex: none;
+  border-radius: var(--radius-md); color: var(--accent-soft);
+  background: linear-gradient(145deg, #1b1530, #100c1c); border: 1px solid var(--line);
+}
+.feature-icon .icon { width: 22px; height: 22px; }
+.hero-features strong { display: block; font-size: 0.98rem; font-weight: 700; line-height: 1.4; }
+.hero-features .tag-edition {
+  display: inline-block; margin: 0 0 0 6px; padding: 1px 7px; vertical-align: 1px;
+  border-radius: 6px; border: 1px solid rgba(166, 120, 255, 0.28);
+  background: rgba(166, 120, 255, 0.12); color: var(--accent-soft);
+  font-size: 0.66rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; line-height: 1.5; white-space: nowrap;
+}
+.hero-features .tag-edition.is-soft { border-color: var(--line); background: #171226; color: var(--text-soft); }
+.hero-features span { display: block; margin-top: 2px; font-size: 0.86rem; line-height: 1.45; color: var(--text-muted); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Hero visual */
+.hero-visual { position: relative; width: 100%; max-width: 560px; aspect-ratio: 1 / 1; margin-left: auto; --rx: 0; --ry: 0; }
+.hv-orbit { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hv-backcrown { position: absolute; top: 2%; right: 3%; width: 56%; height: auto; color: var(--accent); opacity: 0.13; transform: rotate(10deg); }
+.hv-glow {
+  position: absolute; left: 16%; bottom: 3%; width: 68%; height: 26%;
+  background: radial-gradient(ellipse at center, rgba(124, 77, 255, 0.55), rgba(124, 77, 255, 0) 68%);
+  filter: blur(18px); pointer-events: none;
+}
+.hv-disc {
+  position: absolute; left: 20%; bottom: 8%; width: 60%; height: 14%; border-radius: 50%;
+  background: linear-gradient(180deg, #2a2144 0%, #151022 42%, #090710 100%);
+  border: 1px solid rgba(196, 168, 255, 0.28);
+  box-shadow: 0 26px 50px -18px rgba(0, 0, 0, 0.9), 0 0 60px -14px rgba(124, 77, 255, 0.65), inset 0 2px 0 rgba(255, 255, 255, 0.14);
+}
+.hv-disc::before {
+  content: ""; position: absolute; left: 12%; right: 12%; top: 16%; height: 38%; border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(166, 120, 255, 0.35), rgba(166, 120, 255, 0) 70%);
+  border: 1px solid rgba(196, 168, 255, 0.2);
+}
+.hv-tile {
+  position: absolute; left: 21%; top: 13%; width: 58%; aspect-ratio: 1 / 1; border-radius: 26px;
+  display: grid; place-items: center; overflow: hidden;
+  background: linear-gradient(150deg, #2b2244 0%, #161124 46%, #0b0813 100%);
+  border: 1px solid rgba(196, 168, 255, 0.38);
+  box-shadow: 0 44px 80px -24px rgba(0, 0, 0, 0.9), 0 0 70px -16px rgba(124, 77, 255, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transform: rotateX(calc(7deg + var(--ry) * 5deg)) rotateY(calc(-16deg + var(--rx) * 7deg)) rotateZ(-6deg);
+  transition: transform 0.3s ease-out, border-color 0.3s ease, box-shadow 0.35s ease;
+}
+.hv-tile:hover {
+  border-color: rgba(217, 200, 255, 0.62);
+  box-shadow: 0 48px 88px -22px rgba(0, 0, 0, 0.95), 0 0 84px -12px rgba(124, 77, 255, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+.hv-tile::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, 0) 70%, rgba(166, 120, 255, 0.14) 100%);
+}
+.hv-tile::after {
+  content: ""; position: absolute; inset: -30%; width: 55%;
+  background: linear-gradient(105deg, transparent 15%, rgba(255, 255, 255, 0.22) 50%, transparent 85%);
+  transform: translateX(-180%) rotate(18deg);
+  pointer-events: none;
+}
+.hv-tile:hover::after {
+  transform: translateX(320%) rotate(18deg);
+  transition: transform 0.85s var(--ease);
+}
+.hv-crown { width: 58%; height: auto; filter: drop-shadow(0 10px 18px rgba(124, 77, 255, 0.55)); transition: transform 0.35s var(--ease); }
+.hv-tile:hover .hv-crown { transform: scale(1.05); }
+
+/* Pricing */
+.pricing { position: relative; padding-block: clamp(28px, 4vw, 48px) clamp(56px, 7vw, 88px); }
+.pricing-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 32px; }
+.pricing-head h2 { margin-top: 12px; font-size: clamp(1.7rem, 3vw, 2.5rem); line-height: 1.12; letter-spacing: -0.03em; font-weight: 800; }
+.pricing-head p { max-width: 38ch; color: var(--text-muted); font-size: 0.93rem; line-height: 1.65; }
+.price-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 940px; margin: 30px auto 0; align-items: stretch; }
+.price-card {
+  position: relative; display: flex; flex-direction: column; padding: clamp(22px, 3vw, 34px);
+  border-radius: var(--radius-xl); border: 1px solid var(--line);
+  background: linear-gradient(160deg, #151021 0%, #0d0a16 72%);
+  overflow: hidden;
+  transition: transform 0.35s var(--ease), border-color 0.3s ease, box-shadow 0.35s ease;
+}
+.price-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(196, 168, 255, 0.36);
+  box-shadow: 0 24px 52px -28px rgba(0, 0, 0, 0.85);
+}
+.price-card.featured {
+  border-color: rgba(166, 120, 255, 0.55);
+  background: linear-gradient(160deg, #1a122e 0%, #100b1d 64%);
+  box-shadow: 0 0 0 1px rgba(166, 120, 255, 0.12), 0 28px 64px -34px rgba(124, 77, 255, 0.7);
+  overflow: hidden;
+}
+.price-card.featured:hover {
+  border-color: rgba(217, 200, 255, 0.7);
+  box-shadow: 0 0 0 1px rgba(166, 120, 255, 0.22), 0 34px 72px -30px rgba(124, 77, 255, 0.85);
+}
+.price-card::after, .cta-card::after, .cap-featured::after, .final-panel::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(166, 120, 255, 0.14), transparent 65%);
+  opacity: 0; transition: opacity 0.35s ease;
+}
+.price-card:hover::after, .cta-card:hover::after, .cap-featured:hover::after, .final-panel:hover::after { opacity: 1; }
+.price-card.featured::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, #d9c8ff 35%, #a678ff 65%, transparent);
+}
+.price-badge {
+  display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
+  padding: 7px 11px; border-radius: var(--radius-sm); border: 1px solid var(--line);
+  background: #17131f; color: var(--text-soft); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.01em;
+}
+.price-badge .icon { width: 16px; height: 16px; }
+.featured .price-badge { background: #251848; border-color: rgba(166, 120, 255, 0.4); color: #e8dcff; }
+.price-label { margin-top: 18px; font-size: 0.88rem; font-weight: 600; color: var(--text-muted); }
+.featured .price-label { color: var(--accent-soft); }
+.price-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; margin-top: 4px; }
+.price-now { font-size: clamp(2.7rem, 5.2vw, 3.7rem); font-weight: 800; font-style: italic; letter-spacing: -0.045em; line-height: 1.05; }
+.featured .price-now { background: linear-gradient(180deg, #ffffff 10%, #e2d4ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 0.06em; }
+.price-old { font-size: 1.05rem; font-weight: 600; color: var(--text-muted); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.price-sub { margin-top: 4px; min-height: 3.1em; font-size: 0.87rem; line-height: 1.55; color: var(--text-muted); }
+.price-sub strong { color: var(--accent-soft); font-weight: 700; }
+.price-list { display: grid; gap: 11px; margin: 22px 0 26px; }
+.price-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.92rem; color: var(--text-soft); line-height: 1.45; }
+.price-list .icon { width: 17px; height: 17px; margin-top: 2px; color: var(--accent-soft); }
+.price-card .btn { margin-top: auto; }
+.price-note { margin-top: 12px; min-height: 3.1em; font-size: 0.8rem; line-height: 1.55; color: var(--text-muted); }
+.price-foot {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 20px;
+  max-width: 940px; margin: 20px auto 0; padding: 18px 22px;
+  border-radius: var(--radius-lg); border: 1px solid var(--line); background: var(--surface);
+}
+.price-foot-text { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+.price-foot-text .icon { width: 22px; height: 22px; margin-top: 2px; color: var(--accent-soft); }
+.price-foot-text p { font-size: 0.9rem; line-height: 1.55; color: var(--text-soft); max-width: 46ch; }
+.price-foot-text strong { color: var(--text); }
+
+/* Benefits */
+.benefits {
+  max-width: 940px; margin: 22px auto 0; padding: 22px 24px;
+  border-radius: var(--radius-lg); border: 1px solid var(--line); background: var(--surface-3);
+}
+.benefits-title { display: flex; align-items: center; gap: 9px; font-size: 0.9rem; font-weight: 700; }
+.benefits-title .icon { width: 18px; height: 18px; color: var(--accent); }
+.benefits-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 18px; margin-top: 18px; }
+.benefits-grid li { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.benefit-icon { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 10px; background: #171226; border: 1px solid var(--line); color: var(--accent-soft); transition: transform 0.28s var(--ease), border-color 0.25s ease, box-shadow 0.25s ease; }
+.benefits-grid li:hover .benefit-icon { transform: translateY(-2px) scale(1.06); border-color: var(--accent); box-shadow: 0 8px 20px -8px rgba(166, 120, 255, 0.55); }
+.benefit-icon .icon { width: 19px; height: 19px; }
+.benefits-grid strong { display: block; font-size: 0.87rem; font-weight: 700; line-height: 1.35; }
+.benefits-grid span { display: block; font-size: 0.76rem; line-height: 1.4; color: var(--text-muted); }
+
+/* How it works */
+.how { padding-block: clamp(64px, 8vw, 112px); border-top: 1px solid var(--line-soft); }
+.how-grid { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: clamp(32px, 6vw, 80px); align-items: start; }
+.how-intro { position: static; }
+@media (min-width: 981px) and (min-height: 980px) {
+  .how-intro { position: sticky; top: 32px; }
+}
+.how-intro .section-lead { margin-top: 18px; max-width: 46ch; }
+.evidence { margin-top: 26px; }
+.evidence-label { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); }
+.evidence-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.evidence-list li {
+  font-family: var(--mono); font-size: 0.78rem; color: var(--accent-soft); background: #120e1e;
+  border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 6px 10px;
+  transition: transform 0.25s var(--ease), border-color 0.25s ease, background-color 0.25s ease;
+}
+.evidence-list li:hover { transform: translateY(-2px); border-color: rgba(166, 120, 255, 0.45); background: #19132a; }
+.tree {
+  --tree-tick: 8px; --tree-indent: 16px;
+  margin: 26px 0 0; border-radius: 16px; border: 1px solid var(--line);
+  background: linear-gradient(180deg, #100c1d 0%, #0b0814 100%);
+  overflow: hidden;
+}
+.tree-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 11px 16px; border-bottom: 1px solid var(--line);
+  background: linear-gradient(90deg, rgba(166, 120, 255, 0.15), rgba(166, 120, 255, 0.03));
+}
+.tree-root { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 0.8rem; font-weight: 700; color: #fff; }
+.tree-root .icon { width: 16px; height: 16px; color: var(--accent-soft); }
+.tree-badge {
+  padding: 2px 7px; border-radius: 6px; border: 1px solid rgba(166, 120, 255, 0.28);
+  background: rgba(166, 120, 255, 0.12); color: var(--accent-soft);
+  font-family: var(--mono); font-size: 0.68rem; line-height: 1.4; white-space: nowrap;
+}
+.tree-body { padding: 14px 16px 16px calc(16px + var(--tree-tick) + 6px); font-family: var(--mono); font-size: 0.74rem; line-height: 1.5; }
+.tree-row {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  column-gap: 12px; align-items: baseline; padding: 3px 6px; margin-inline: -6px; border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+.tree-row:hover { background: rgba(166, 120, 255, 0.08); }
+.tree-row::before, .tree-row::after { content: ""; position: absolute; background: rgba(196, 168, 255, 0.32); pointer-events: none; }
+.tree-row::before { left: calc(-1 * var(--tree-tick)); top: 0; bottom: 0; width: 1px; }
+.tree-row::after { left: calc(-1 * var(--tree-tick)); top: 0.95em; width: var(--tree-tick); height: 1px; }
+.tree-name { color: #ece6fa; white-space: nowrap; }
+.tree-desc { color: var(--text-muted); }
+.tree-row.is-folder .tree-name { color: var(--accent-soft); font-weight: 700; }
+.tree-children { padding-left: var(--tree-indent); }
+.tree-children > .tree-row::before, .tree-children > .tree-row::after { left: calc(-1 * var(--tree-tick)); }
+.tree-children > .tree-row:last-child::before { bottom: auto; height: 0.95em; }
+.tree-group + .tree-group { margin-top: 6px; }
+.steps { border-top: 1px solid var(--line-soft); }
+.step { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 18px; padding: 22px 0; border-bottom: 1px solid var(--line-soft); }
+.step-num {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius-md);
+  background: #130f20; border: 1px solid var(--line); color: var(--accent-soft);
+  font-size: 0.95rem; font-weight: 800; font-style: italic;
+  transition: transform 0.3s var(--ease), border-color 0.25s ease, box-shadow 0.3s ease, background-color 0.25s ease;
+}
+.step:hover .step-num {
+  transform: scale(1.06);
+  border-color: var(--accent);
+  background: #1b1430;
+  box-shadow: 0 0 22px -6px rgba(166, 120, 255, 0.55);
+}
+.step h3 { font-size: 1.06rem; font-weight: 700; line-height: 1.4; margin-bottom: 6px; letter-spacing: -0.01em; }
+.step p { font-size: 0.93rem; line-height: 1.65; color: var(--text-soft); }
+
+/* Capabilities */
+.capabilities { padding-block: clamp(64px, 8vw, 108px); border-top: 1px solid var(--line-soft); }
+.cap-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 40px; }
+.cap-head .section-lead { max-width: 42ch; }
+.cap-featured {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: clamp(24px, 4vw, 44px); align-items: center;
+  margin-top: 36px; padding: clamp(24px, 4vw, 44px);
+  border-radius: var(--radius-2xl); border: 1px solid rgba(166, 120, 255, 0.26);
+  background: linear-gradient(135deg, #18122a 0%, #0d0a16 62%);
+  overflow: hidden;
+}
+.cap-featured::before {
+  content: ""; position: absolute; inset: -40% auto auto -10%; width: 52%; aspect-ratio: 1;
+  background: radial-gradient(circle, rgba(124, 77, 255, 0.18), transparent 66%); pointer-events: none;
+}
+.cap-featured > * { position: relative; }
+.cap-tag { display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-soft); }
+.cap-tag .icon { width: 18px; height: 18px; color: var(--accent); }
+.cap-featured h3 { margin-top: 12px; font-size: clamp(1.55rem, 2.6vw, 2.25rem); line-height: 1.14; letter-spacing: -0.03em; font-weight: 800; }
+.cap-featured p { margin-top: 12px; color: var(--text-soft); font-size: 0.96rem; line-height: 1.7; }
+.cap-points { display: grid; gap: 10px; margin-top: 20px; }
+.cap-points li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.9rem; line-height: 1.55; color: var(--text-soft); }
+.cap-points .icon { width: 17px; height: 17px; margin-top: 3px; color: var(--accent-soft); }
+.ladder { border-radius: var(--radius-lg); border: 1px solid var(--line); background: #0c0915; overflow: hidden; }
+.ladder-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 16px; border-bottom: 1px solid var(--line); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.ladder-head span:last-child { color: var(--accent-soft); }
+.ladder ol { display: grid; }
+.ladder li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 11px 16px; border-bottom: 1px solid var(--line-soft); font-size: 0.87rem; transition: background-color 0.2s ease, transform 0.25s var(--ease); }
+.ladder li:not(.is-skip):hover { background: rgba(166, 120, 255, 0.08); }
+.ladder li:last-child { border-bottom: 0; }
+.ladder .lvl { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; background: #171226; border: 1px solid var(--line); font-family: var(--mono); font-size: 0.74rem; color: var(--accent-soft); }
+.ladder .lvl-name { color: var(--text); font-weight: 600; line-height: 1.35; }
+.ladder .lvl-state { font-size: 0.74rem; font-weight: 700; color: var(--accent-soft); white-space: nowrap; }
+.ladder li.is-skip .lvl-name { color: var(--text-muted); }
+.ladder li.is-skip .lvl-state { color: var(--text-muted); font-weight: 600; }
+.cap-list { margin-top: 8px; }
+.cap-row {
+  display: grid; grid-template-columns: 48px minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: 14px 22px; align-items: start; padding: 26px 0; border-bottom: 1px solid var(--line-soft);
+}
+.cap-row:last-child { border-bottom: 0; }
+.cap-row .feature-icon { width: 44px; height: 44px; transition: transform 0.3s var(--ease), border-color 0.25s ease, box-shadow 0.3s ease; }
+.cap-row:hover .feature-icon { transform: scale(1.06); border-color: var(--accent); box-shadow: 0 0 22px -6px rgba(166, 120, 255, 0.55); }
+.cap-row h3 { font-size: 1.08rem; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; }
+.cap-row .cap-file { display: inline-block; margin-top: 7px; font-family: var(--mono); font-size: 0.74rem; color: var(--text-muted); background: #0f0c1a; border: 1px solid var(--line-soft); border-radius: 6px; padding: 2px 7px; }
+.cap-row p { font-size: 0.93rem; line-height: 1.7; color: var(--text-soft); }
+
+/* Comparison */
+.compare { padding-block: clamp(64px, 8vw, 108px); border-top: 1px solid var(--line-soft); }
+.compare-head { max-width: 640px; margin: 0 auto; text-align: center; }
+.compare-head .section-lead { margin-top: 14px; }
+.table-wrap { margin-top: 36px; border-radius: var(--radius-xl); border: 1px solid var(--line); background: var(--surface-3); overflow: hidden; }
+.compare-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.compare-table col.col-feature { width: 42%; }
+.compare-table col.col-free, .compare-table col.col-premium { width: 29%; }
+.compare-table thead th { padding: 17px 20px; text-align: left; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-muted); background: #0b0814; border-bottom: 1px solid var(--line); }
+.compare-table thead th.col-premium { color: var(--accent-soft); }
+.compare-table tbody tr:not(.group-row) { border-bottom: 1px solid var(--line-soft); transition: background-color 0.2s ease; }
+.compare-table tbody tr:not(.group-row):hover { background: rgba(166, 120, 255, 0.05); }
+.compare-table tbody tr:last-child { border-bottom: 0; }
+.compare-table td { padding: 14px 20px; vertical-align: top; text-align: left; }
+.compare-table td.feature { font-size: 0.92rem; font-weight: 600; line-height: 1.5; color: var(--text); }
+.cell { display: inline-flex; align-items: flex-start; gap: 8px; font-size: 0.89rem; line-height: 1.5; color: var(--text-soft); }
+.cell .icon { width: 16px; height: 16px; margin-top: 3px; }
+.cell-lock { color: var(--text-muted); }
+.cell-lock .icon { color: var(--text-muted); }
+.cell-yes .icon { color: var(--accent-soft); }
+td.premium .cell { color: var(--text); }
+.group-row th { padding: 11px 20px; text-align: left; background: #0c0915; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--accent-soft); }
+.dual-cta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 24px; }
+.cta-card {
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; align-items: flex-start; padding: clamp(22px, 3vw, 30px);
+  border-radius: var(--radius-xl); border: 1px solid var(--line); background: var(--surface);
+  transition: transform 0.35s var(--ease), border-color 0.3s ease, box-shadow 0.35s ease;
+}
+.cta-card:hover { transform: translateY(-4px); border-color: rgba(196, 168, 255, 0.38); box-shadow: 0 24px 50px -28px rgba(0, 0, 0, 0.85); }
+.cta-card.premium { border-color: rgba(166, 120, 255, 0.42); background: linear-gradient(160deg, #1a122e 0%, #100b1d 70%); }
+.cta-card.premium:hover { border-color: rgba(217, 200, 255, 0.65); box-shadow: 0 28px 60px -28px rgba(124, 77, 255, 0.45); }
+.cta-card .cap-tag { color: var(--text-muted); }
+.cta-card.premium .cap-tag { color: var(--accent-soft); }
+.cta-card h3 { margin-top: 10px; font-size: clamp(1.2rem, 2vw, 1.5rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
+.cta-card p { margin: 8px 0 20px; font-size: 0.92rem; line-height: 1.65; color: var(--text-soft); }
+.cta-card .btn { margin-top: auto; }
+
+/* FAQ */
+.faq { padding-block: clamp(64px, 8vw, 108px); border-top: 1px solid var(--line-soft); }
+.faq-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.faq-intro .section-lead { margin-top: 16px; max-width: 36ch; }
+.faq-intro .faq-contact { margin-top: 20px; font-size: 0.9rem; color: var(--text-muted); }
+.faq-contact a { position: relative; color: var(--accent-soft); font-weight: 600; text-decoration: underline; text-decoration-color: rgba(166, 120, 255, 0.45); text-underline-offset: 4px; }
+.faq-contact a::after, .faq-a a::after { content: ""; position: absolute; inset: -13px -6px; }
+.faq-contact a:hover { color: #fff; }
+.faq-list { border-top: 1px solid var(--line-soft); }
+.faq-item { border-bottom: 1px solid var(--line-soft); }
+.faq-item summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  padding: 19px 2px; list-style: none; font-size: 0.99rem; font-weight: 700; line-height: 1.45; color: var(--text);
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary:hover { color: var(--accent-soft); }
+.faq-icon { display: grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 8px; border: 1px solid var(--line); background: #130f20; color: var(--accent-soft); transition: transform 0.25s var(--ease), background-color 0.2s ease; }
+.faq-icon .icon { width: 15px; height: 15px; }
+.faq-item[open] .faq-icon { transform: rotate(180deg); background: #211640; }
+.faq-a { padding: 0 44px 20px 2px; font-size: 0.92rem; line-height: 1.7; color: var(--text-soft); }
+.faq-a a { position: relative; color: var(--accent-soft); font-weight: 600; text-decoration: underline; text-decoration-color: rgba(166, 120, 255, 0.45); text-underline-offset: 4px; }
+.faq-a a:hover { color: #fff; }
+.faq-a code { font-family: var(--mono); font-size: 0.85em; color: var(--accent-soft); }
+
+/* Final CTA */
+.final-wrap { padding-block: 0 clamp(64px, 8vw, 100px); }
+.final-panel {
+  position: relative; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(24px, 4vw, 48px); align-items: center;
+  padding: clamp(28px, 5vw, 56px); border-radius: var(--radius-2xl);
+  border: 1px solid rgba(166, 120, 255, 0.3);
+  background:
+    radial-gradient(520px 260px at 0% 0%, rgba(124, 77, 255, 0.22), transparent 70%),
+    linear-gradient(150deg, #171126 0%, #0c0915 70%);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.final-panel:hover { border-color: rgba(196, 168, 255, 0.48); box-shadow: 0 30px 70px -38px rgba(124, 77, 255, 0.45); }
+.final-panel h2 { margin-top: 12px; font-size: clamp(1.9rem, 3.6vw, 2.9rem); line-height: 1.1; letter-spacing: -0.03em; font-weight: 800; text-wrap: balance; }
+.final-panel p { margin-top: 14px; max-width: 48ch; color: var(--text-soft); font-size: 0.97rem; line-height: 1.7; }
+.final-actions { display: grid; gap: 12px; }
+.final-actions .btn { width: 100%; }
+.final-note { font-size: 0.8rem; line-height: 1.55; color: var(--text-muted); text-align: center; }
+.final-note strong { color: var(--accent-soft); }
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--line-soft); background: #06050a; padding-top: 52px; }
+.footer-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.75fr) minmax(0, 0.9fr); gap: 36px clamp(24px, 5vw, 64px); }
+.footer-brand p { margin-top: 14px; max-width: 42ch; font-size: 0.9rem; line-height: 1.7; color: var(--text-muted); }
+.footer-repo {
+  display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; min-height: 44px;
+  font-size: 0.86rem; font-weight: 600; color: var(--accent-soft); word-break: break-word;
+}
+.footer-repo .icon { width: 19px; height: 19px; flex: none; }
+.footer-repo:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.footer-col h3 { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--text-muted); }
+.footer-col ul { display: grid; gap: 2px; margin-top: 12px; }
+.footer-col a, .footer-col button {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; min-width: 44px; padding: 0;
+  background: none; border: 0; font: inherit; font-size: 0.9rem; font-weight: 500; color: var(--text-soft); text-align: left;
+  transition: color 0.2s ease;
+}
+.footer-col a:hover, .footer-col button:hover { color: #fff; }
+.footer-col .icon { width: 17px; height: 17px; color: var(--accent-soft); }
+.footer-col .wa-number { font-weight: 700; color: var(--text); }
+.footer-bottom {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px;
+  margin-top: 40px; padding-block: 20px 24px; border-top: 1px solid var(--line-soft);
+}
+.footer-tagline { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--text-muted); }
+.footer-meta { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.8rem; color: var(--text-muted); }
+.footer-meta strong { color: var(--text-soft); font-weight: 600; }
+.copy-status { min-height: 1.4em; margin-top: 6px; font-size: 0.8rem; line-height: 1.4; color: var(--accent-soft); }
+
+/* Fixed CTA bar */
+.cta-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+  background: rgba(9, 7, 15, 0.9); border-top: 1px solid rgba(196, 168, 255, 0.18);
+  -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: 0 -20px 40px -22px rgba(0, 0, 0, 0.9);
+  padding-block: 10px calc(10px + env(safe-area-inset-bottom));
+  transition: transform 0.45s var(--ease);
+}
+.cta-bar.is-closed { transform: translateY(120%); visibility: hidden; pointer-events: none; transition: transform 0.45s var(--ease), visibility 0s linear 0.45s; }
+.cta-bar-inner { display: flex; align-items: center; gap: 18px; }
+.bar-contact { display: flex; align-items: center; gap: 11px; min-width: 0; min-height: 44px; }
+.bar-contact:hover strong { color: var(--accent-soft); }
+.bar-wa { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: var(--radius-md); background: #1c1433; border: 1px solid rgba(166, 120, 255, 0.35); color: var(--accent-soft); }
+.bar-wa .icon { width: 21px; height: 21px; }
+.bar-contact small { display: block; font-size: 0.72rem; color: var(--text-muted); line-height: 1.3; }
+.bar-contact strong { display: block; font-size: 1.02rem; font-weight: 800; letter-spacing: 0.01em; line-height: 1.3; white-space: nowrap; }
+.bar-brand { display: none; align-items: center; gap: 10px; margin-left: auto; padding-left: 22px; border-left: 1px solid var(--line); }
+.bar-brand .brand-mark { width: 28px; height: 28px; }
+.bar-brand strong { display: block; font-size: 0.9rem; font-weight: 700; line-height: 1.3; }
+.bar-brand small { display: block; font-size: 0.72rem; color: var(--text-muted); line-height: 1.3; }
+.cta-bar .btn { margin-left: auto; min-height: 46px; padding: 0 20px; white-space: nowrap; }
+.bar-brand + .btn { margin-left: 0; }
+.bar-close {
+  display: grid; place-items: center; width: 44px; height: 44px; flex: none;
+  border-radius: 12px; border: 1px solid var(--line); background: rgba(166, 120, 255, 0.07);
+  color: var(--text-soft); transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.bar-close:hover { color: #fff; border-color: rgba(166, 120, 255, 0.4); background: rgba(166, 120, 255, 0.16); }
+.bar-close:active { background: rgba(166, 120, 255, 0.22); }
+.bar-close .icon { width: 17px; height: 17px; }
+
+/* Responsive */
+@media (min-width: 1200px) {
+  .header-tagline { display: block; }
+}
+@media (min-width: 768px) {
+  .bar-brand { display: flex; }
+}
+@media (max-width: 980px) {
+  .site-nav { display: none; }
+  .menu-toggle { display: inline-flex; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-visual { max-width: 440px; margin: 8px auto 0; }
+  .how-grid { grid-template-columns: minmax(0, 1fr); }
+  .how-intro { position: static; }
+  .cap-featured { grid-template-columns: minmax(0, 1fr); }
+  .faq-grid { grid-template-columns: minmax(0, 1fr); }
+  .faq-intro .section-lead { max-width: 52ch; }
+  .final-panel { grid-template-columns: minmax(0, 1fr); }
+  .benefits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 820px) {
+  .cap-row { grid-template-columns: 44px minmax(0, 1fr); gap: 8px 16px; }
+  .cap-row p { grid-column: 2; }
+  .cap-row h3 { grid-column: 2; }
+  .cap-row .feature-icon { grid-row: 1 / span 2; }
+  .dual-cta { grid-template-columns: minmax(0, 1fr); }
+  .price-grid { grid-template-columns: minmax(0, 1fr); max-width: 520px; }
+  .price-foot, .benefits { max-width: 520px; }
+  .price-sub, .price-note { min-height: 0; }
+}
+@media (max-width: 760px) {
+  .pricing-head { align-items: flex-start; }
+  .pricing-head p { max-width: 52ch; }
+  .compare-head { text-align: left; margin: 0; }
+  .compare-table thead {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  .compare-table, .compare-table tbody, .compare-table tr, .compare-table th, .compare-table td { display: block; width: 100%; }
+  .compare-table colgroup { display: none; }
+  .compare-table tbody tr:not(.group-row) { padding: 15px 18px; }
+  .compare-table td { padding: 0; }
+  .compare-table td.feature { margin-bottom: 9px; font-size: 0.97rem; }
+  .compare-table td[data-label] { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 10px; align-items: start; padding: 4px 0; }
+  .compare-table td[data-label]::before {
+    content: attr(data-label); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--text-muted); padding-top: 3px;
+  }
+  .compare-table td.premium[data-label]::before { color: var(--accent-soft); }
+  .compare-table .group-row th { padding: 12px 18px; }
+  .table-wrap { border-radius: var(--radius-lg); }
+}
+@media (max-width: 640px) {
+  .hero-actions .btn { flex: 1 1 100%; }
+  .tree { --tree-tick: 7px; --tree-indent: 14px; }
+  .tree-top { padding: 10px 12px; }
+  .tree-body { padding: 12px 12px 14px calc(12px + var(--tree-tick) + 6px); font-size: 0.7rem; }
+  .tree-row { column-gap: 10px; }
+  .benefits-grid { grid-template-columns: minmax(0, 1fr); }
+  .ladder li { grid-template-columns: 28px minmax(0, 1fr) auto; gap: 9px; padding: 10px 12px; font-size: 0.83rem; }
+  .ladder-head { padding: 12px; font-size: 0.7rem; }
+  .faq-a { padding-right: 8px; }
+  .footer-grid { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .footer-brand { grid-column: auto; }
+  .cta-bar-inner { gap: 10px; }
+  .bar-wa { width: 38px; height: 38px; }
+  .bar-contact strong { font-size: 0.95rem; }
+  .bar-contact small { display: none; }
+  .cta-bar .btn { padding: 0 14px; font-size: 0.88rem; min-height: 44px; }
+  .cta-bar .btn .icon { display: none; }
+}
+@media (max-width: 380px) {
+  .bar-wa { display: none; }
+  .tree { --tree-indent: 12px; }
+  .tree-body { font-size: 0.64rem; }
+  .tree-row { column-gap: 8px; }
+  .price-foot { padding: 16px; }
+  .cap-featured { padding: 20px; }
+  .step { grid-template-columns: 42px minmax(0, 1fr); gap: 14px; }
+}
+
+/* Motion: scroll reveal, entrance, ambient hero orbit/float, smooth FAQ & stagger. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .js [data-reveal] {
+    opacity: 0; transform: translateY(18px);
+    transition: opacity 0.7s var(--ease), transform 0.7s var(--ease), filter 0.7s var(--ease);
+    transition-delay: var(--delay, 0ms);
+  }
+  .js .hero-title[data-reveal] { filter: blur(6px); transform: translateY(14px) scale(0.985); }
+  .js [data-reveal].is-visible { opacity: 1; transform: none; filter: none; }
+  .js .hero-title.is-visible .title-crown { animation: crownPop 0.7s var(--ease) 0.18s both; }
+
+  /* Staggered technical lists */
+  .js .tree-row, .js .ladder li, .js .evidence-list li {
+    opacity: 0; transform: translateX(-10px);
+    transition: opacity 0.45s var(--ease), transform 0.45s var(--ease), background-color 0.2s ease, border-color 0.25s ease;
+    transition-delay: var(--stagger, 0ms);
+  }
+  .js .evidence-list li { transform: translateY(8px); }
+  .js .how-intro.is-visible .tree-row,
+  .js .how-intro.is-visible .evidence-list li,
+  .js .cap-featured.is-visible .ladder li {
+    opacity: 1; transform: none;
+  }
+
+  /* Hero ambient motion */
+  .hv-tile { animation: tileFloat 6s ease-in-out infinite; }
+  .hv-glow { animation: glowPulse 5.2s ease-in-out infinite; }
+  .hv-orbit-a { transform-origin: 300px 300px; animation: orbitSpinA 26s linear infinite; }
+  .hv-orbit-b { transform-origin: 300px 300px; animation: orbitSpinB 34s linear infinite; }
+  .hv-orbit-dot { animation: dotPulse 3.2s ease-in-out infinite; }
+
+  /* Smooth FAQ open & close (modern browsers) + fallback fade */
+  .faq-item::details-content {
+    block-size: 0; opacity: 0; overflow: clip;
+    transition: block-size 0.34s var(--ease), opacity 0.28s ease, content-visibility 0.34s allow-discrete;
+  }
+  .faq-item[open]::details-content { block-size: auto; opacity: 1; }
+  .faq-item[open] .faq-a { animation: faqIn 0.28s var(--ease) both; }
+
+  @keyframes faqIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes crownPop {
+    0% { opacity: 0; transform: translateY(8px) scale(0.75) rotate(-14deg); }
+    70% { opacity: 1; transform: translateY(0) scale(1.08) rotate(4deg); }
+    100% { opacity: 1; transform: translateY(2px) scale(1) rotate(0deg); }
+  }
+  @keyframes tileFloat {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -10px; }
+  }
+  @keyframes glowPulse {
+    0%, 100% { opacity: 0.72; transform: scale(0.96); }
+    50% { opacity: 1; transform: scale(1.06); }
+  }
+  @keyframes orbitSpinA {
+    from { transform: rotate(-24deg); }
+    to { transform: rotate(336deg); }
+  }
+  @keyframes orbitSpinB {
+    from { transform: rotate(28deg); }
+    to { transform: rotate(-332deg); }
+  }
+  @keyframes dotPulse {
+    0%, 100% { opacity: 0.45; }
+    50% { opacity: 1; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .js [data-reveal], .js .tree-row, .js .ladder li, .js .evidence-list li { opacity: 1 !important; transform: none !important; filter: none !important; }
+  .hv-tile { transform: rotateY(-16deg) rotateX(7deg) rotateZ(-6deg); }
+}
+</style>
+</head>
+<body>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gTile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a1b52"/>
+      <stop offset="0.55" stop-color="#17102c"/>
+      <stop offset="1" stop-color="#0c0817"/>
+    </linearGradient>
+    <linearGradient id="gBlade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6f0ff"/>
+      <stop offset="0.55" stop-color="#c9adff"/>
+      <stop offset="1" stop-color="#8f61ff"/>
+    </linearGradient>
+    <linearGradient id="gEdge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d9c8ff"/>
+      <stop offset="0.5" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#d9c8ff"/>
+    </linearGradient>
+  </defs>
+  <symbol id="i-brand" viewBox="0 0 40 40">
+    <rect x="1" y="1" width="38" height="38" rx="11" fill="url(#gTile)"/>
+    <rect x="1.5" y="1.5" width="37" height="37" rx="10.5" fill="none" stroke="#a678ff" stroke-opacity="0.42" stroke-width="1"/>
+    <rect x="16.7" y="6.6" width="6.6" height="10.2" rx="3.3" fill="url(#gBlade)"/>
+    <path d="M16.3 16.4h7.4L32 29.1H8L16.3 16.4Z" fill="url(#gBlade)" stroke="url(#gBlade)" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M10.7 30.1H29.3A1.5 1.5 0 0 1 30.8 31.6V32.2A1.5 1.5 0 0 1 29.3 33.7H22.4L20 31.2L17.6 33.7H10.7A1.5 1.5 0 0 1 9.2 32.2V31.6A1.5 1.5 0 0 1 10.7 30.1Z" fill="url(#gEdge)"/>
+    <rect x="29.4" y="9.2" width="2.8" height="2.8" rx="0.9" fill="#d9c8ff" opacity="0.92"/>
+    <rect x="32.6" y="14.4" width="2.1" height="2.1" rx="0.7" fill="#b58bff" opacity="0.6"/>
+  </symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24">
+    <path d="M3.5 7.2a2 2 0 0 1 2-2h4l2 2.2h7a2 2 0 0 1 2 2v7.4a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3.5 8.2 8 11.4 12 4.8l4 6.6 4.5-3.2-1.7 10H5.2L3.5 8.2Z"/>
+      <path d="M5.5 20.5h13"/>
+    </g>
+  </symbol>
+  <symbol id="i-crown-solid" viewBox="0 0 24 24">
+    <path d="M2.8 7.6 7.6 11 12 4l4.4 7 4.8-3.4-1.9 11H4.7L2.8 7.6Z" fill="currentColor"/>
+    <rect x="4.7" y="19.2" width="14.6" height="1.8" rx="0.9" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-recon" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="7.5"/>
+      <circle cx="12" cy="12" r="2.2"/>
+      <path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/>
+    </g>
+  </symbol>
+  <symbol id="i-code" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8.5 8 4.5 12l4 4M15.5 8l4 4-4 4M13.5 5.5l-3 13"/>
+    </g>
+  </symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3.2 19 6v5.4c0 4.3-2.8 7.6-7 9.4-4.2-1.8-7-5.1-7-9.4V6l7-2.8Z"/>
+      <path d="m8.8 12.2 2.2 2.2 4.2-4.6"/>
+    </g>
+  </symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="6" y="4.5" width="12" height="16" rx="2.5"/>
+      <rect x="9" y="3" width="6" height="3" rx="1"/>
+      <path d="m8.8 12.4 2.2 2.2 4.2-4.8"/>
+    </g>
+  </symbol>
+  <symbol id="i-play" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4.5" width="18" height="15" rx="2.5"/>
+      <path d="m10 9 5 3-5 3V9Z" fill="currentColor"/>
+    </g>
+  </symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4.5" width="18" height="15" rx="2.5"/>
+      <path d="m7.5 9.5 3 2.5-3 2.5M12.5 15h4"/>
+    </g>
+  </symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="8.5"/>
+      <path d="M12 7.5V12l3 2"/>
+    </g>
+  </symbol>
+  <symbol id="i-infinity" viewBox="0 0 24 24">
+    <path d="M6.2 15.8c-2.1 0-3.7-1.7-3.7-3.8s1.6-3.8 3.7-3.8c3.4 0 5.8 7.6 9.2 7.6 2.1 0 3.7-1.7 3.7-3.8s-1.6-3.8-3.7-3.8c-3.4 0-5.8 7.6-9.2 7.6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 12a8 8 0 0 1-14.3 4.9M4 12a8 8 0 0 1 14.3-4.9"/>
+      <path d="M18.5 3.5v4h-4M5.5 20.5v-4h4"/>
+    </g>
+  </symbol>
+  <symbol id="i-book" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 6.5C10.2 5 7.5 4.5 4.5 5v13c3-.5 5.7 0 7.5 1.5 1.8-1.5 4.5-2 7.5-1.5V5c-3-.5-5.7 0-7.5 1.5Z"/>
+      <path d="M12 6.5v13"/>
+    </g>
+  </symbol>
+  <symbol id="i-headset" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4.5 13v-1.5a7.5 7.5 0 0 1 15 0V13"/>
+      <rect x="3.5" y="12.5" width="4" height="6" rx="2"/>
+      <rect x="16.5" y="12.5" width="4" height="6" rx="2"/>
+      <path d="M19.5 18.5c-.6 1.7-2.6 2.6-5 2.6"/>
+    </g>
+  </symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="5" y="10.5" width="14" height="10" rx="2.5"/>
+      <path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>
+      <circle cx="12" cy="15.5" r="1.2" fill="currentColor" stroke="none"/>
+    </g>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24">
+    <path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-close" viewBox="0 0 24 24">
+    <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="8.5" y="8.5" width="11" height="11" rx="2"/>
+      <path d="M5.5 15.5h-1a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+    </g>
+  </symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24">
+    <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+  </symbol>
+  <symbol id="i-github" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+  </symbol>
+</svg>
+
+<a class="skip-link" href="#main">Langsung ke konten</a>
+
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="/King-Scraper, kembali ke atas">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><use href="#i-brand"/></svg>
+      <span class="brand-name"><span class="brand-slash">/</span>King-Scraper</span>
+    </a>
+    <nav class="site-nav" aria-label="Navigasi utama">
+      <span class="nav-pill" aria-hidden="true"></span>
+      <a href="#harga">Harga</a>
+      <a href="#cara-kerja">Cara kerja</a>
+      <a href="#fitur">Kemampuan</a>
+      <a href="#bandingkan">Free vs Premium</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <p class="header-tagline">Premium AI Tools &amp; Skills<br>for Developer</p>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Buka menu navigasi">
+      <span class="hamburger" aria-hidden="true">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </span>
+    </button>
+  </div>
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Navigasi mobile" hidden>
+    <a href="#harga">Harga</a>
+    <a href="#cara-kerja">Cara kerja</a>
+    <a href="#fitur">Kemampuan</a>
+    <a href="#bandingkan">Free vs Premium</a>
+    <a href="#faq">FAQ</a>
+    <a class="btn btn-secondary mobile-cta" href="https://github.com/vexalyn-dev/king-scraper-free" target="_blank" rel="noopener noreferrer">
+      <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Ambil Versi Free di GitHub
+    </a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="hero-kicker" data-reveal>
+          <svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg>Web Scraping Engineering Skill
+        </p>
+        <h1 class="hero-title" id="hero-title" data-reveal style="--delay:60ms">
+          <span class="title-row">
+            <span class="grad-silver">King</span>
+            <svg class="title-crown" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-crown-solid"/></svg>
+          </span>
+          <span class="grad-violet">Scraper</span>
+        </h1>
+        <p class="hero-desc" data-reveal style="--delay:120ms">
+          Skill buat agen AI yang ngerjain scraping di Node.js. Agen nggak asal nulis kode: recon dulu, pilih sumber data yang benar, bangun scraper satu file, lalu verifikasi live sebelum ngaku beres. <span class="accent-text">Versi free di GitHub, versi premium lewat WhatsApp.</span>
+        </p>
+        <ul class="hero-features">
+          <li data-reveal style="--delay:160ms">
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-recon"/></svg></span>
+            <div><strong>Recon &amp; Discovery <span class="tag-edition is-soft">free + premium</span></strong><span>Pahami target sebelum scraping: stack, API kandidat, proteksi, navigasi.</span></div>
+          </li>
+          <li data-reveal style="--delay:200ms">
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></span>
+            <div><strong>Template Scraper Siap Pakai <span class="tag-edition">premium</span></strong><span>Header, http() curl dengan sentinel, CLI, summary, exports, mock seam.</span></div>
+          </li>
+          <li data-reveal style="--delay:240ms">
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+            <div><strong>Bypass Proteksi <span class="tag-edition">premium</span></strong><span>Turnstile, Cloudflare challenge, signature API, cookie + UA reuse.</span></div>
+          </li>
+          <li data-reveal style="--delay:280ms">
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg></span>
+            <div><strong>Verifikasi Otomatis <span class="tag-edition">premium</span></strong><span>smoke.js: schema, URL valid, field wajib, duplikasi, pagination, --mock.</span></div>
+          </li>
+        </ul>
+        <div class="hero-actions" data-reveal style="--delay:320ms">
+          <a class="btn btn-primary" href="https://wa.me/6283898980808?text=Halo%20King-Scraper%2C%20saya%20mau%20tanya%20soal%20King%20Scraper%20Premium." target="_blank" rel="noopener noreferrer">
+            <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Beli Premium via WhatsApp
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/vexalyn-dev/king-scraper-free" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Ambil Versi Free di GitHub
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual" data-reveal style="--delay:220ms" aria-hidden="true">
+        <svg class="hv-orbit" viewBox="0 0 600 600" focusable="false">
+          <defs>
+            <linearGradient id="gOrbit" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#e2d1ff" stop-opacity="0.9"/>
+              <stop offset="0.5" stop-color="#8b5cf6" stop-opacity="0.45"/>
+              <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g class="hv-orbit-a" transform="rotate(-24 300 300)">
+            <ellipse cx="300" cy="300" rx="268" ry="120" fill="none" stroke="url(#gOrbit)" stroke-width="1.6"/>
+            <circle class="hv-orbit-dot" cx="568" cy="300" r="4" fill="#e2d1ff"/>
+          </g>
+          <g class="hv-orbit-b" transform="rotate(28 300 300)">
+            <ellipse cx="300" cy="300" rx="230" ry="160" fill="none" stroke="url(#gOrbit)" stroke-width="1.2" opacity="0.55"/>
+            <circle class="hv-orbit-dot" cx="70" cy="300" r="3.2" fill="#a678ff"/>
+          </g>
+        </svg>
+        <svg class="hv-backcrown" viewBox="0 0 24 24" focusable="false"><use href="#i-crown-solid"/></svg>
+        <div class="hv-glow"></div>
+        <div class="hv-disc"></div>
+        <div class="hv-tile">
+          <svg class="hv-crown" viewBox="0 0 120 120" focusable="false">
+            <defs>
+              <linearGradient id="gCrown" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f3e8ff"/>
+                <stop offset="0.45" stop-color="#b58bff"/>
+                <stop offset="1" stop-color="#7a4df0"/>
+              </linearGradient>
+            </defs>
+            <path d="M16 40 40 57 60 22l20 35 24-17-10 58H26L16 40Z" fill="url(#gCrown)"/>
+            <rect x="27" y="96" width="66" height="9" rx="4.5" fill="url(#gCrown)"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Harga -->
+  <section id="harga" class="pricing" aria-labelledby="harga-title">
+    <div class="container">
+      <div class="pricing-head" data-reveal>
+        <div>
+          <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg>Harga</p>
+          <h2 id="harga-title">Pilih lisensi King Scraper</h2>
+        </div>
+        <p>Sekali bayar, akses permanen. Mau coba dulu? Versi free bisa diambil di GitHub.</p>
+      </div>
+
+      <div class="price-grid">
+        <article class="price-card featured" data-reveal style="--delay:60ms" aria-labelledby="early-title">
+          <div class="price-badge"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Early Bird</div>
+          <p class="price-label" id="early-title">Untuk 20 pembeli pertama</p>
+          <div class="price-row">
+            <span class="price-now">Rp29.000</span>
+            <span class="price-old">Rp49.000</span>
+          </div>
+          <p class="price-sub">Hemat <strong>Rp20.000</strong> dari harga normal. Kuota 20 pembeli pertama, setelah habis harga kembali Rp49.000.</p>
+          <ul class="price-list">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Semua fitur premium: bypass Turnstile/Cloudflare, signature API, HLS, toolkit otomatis</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Header Developer bebas pakai nama kamu</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Akses permanen, free update 2x, support premium</li>
+          </ul>
+          <a class="btn btn-primary" href="https://wa.me/6283898980808?text=Halo%20King-Scraper%2C%20saya%20mau%20ambil%20King%20Scraper%20Premium%20Early%20Bird%20Rp29.000%20%2820%20pembeli%20pertama%29." target="_blank" rel="noopener noreferrer">
+            <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Ambil Early Bird via WhatsApp
+          </a>
+          <p class="price-note">Kuota terbatas 20 pembeli pertama. Konfirmasi ketersediaan lewat WhatsApp 083898980808.</p>
+        </article>
+
+        <article class="price-card" data-reveal style="--delay:120ms" aria-labelledby="normal-title">
+          <div class="price-badge">Harga Normal</div>
+          <p class="price-label" id="normal-title">Akses permanen</p>
+          <div class="price-row">
+            <span class="price-now">Rp49.000</span>
+          </div>
+          <p class="price-sub">Harga normal setelah kuota Early Bird habis.</p>
+          <ul class="price-list">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Semua fitur premium: bypass Turnstile/Cloudflare, signature API, HLS, toolkit otomatis</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Header Developer bebas pakai nama kamu</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Akses permanen, free update 2x, support premium</li>
+          </ul>
+          <a class="btn btn-secondary" href="https://wa.me/6283898980808?text=Halo%20King-Scraper%2C%20saya%20mau%20beli%20King%20Scraper%20Premium%20harga%20normal%20Rp49.000." target="_blank" rel="noopener noreferrer">
+            <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Beli Harga Normal
+          </a>
+          <p class="price-note">Sekali bayar, tanpa langganan bulanan.</p>
+        </article>
+      </div>
+
+      <div class="price-foot" data-reveal>
+        <div class="price-foot-text">
+          <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+          <p><strong>Mau coba dulu?</strong> Versi free ada di GitHub: fitur dasar dan header Developer terkunci <span class="mono">Vexalyn Dev</span>.</p>
+        </div>
+        <a class="btn btn-secondary" href="https://github.com/vexalyn-dev/king-scraper-free" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Buka Repo king-scraper-free
+        </a>
+      </div>
+
+      <div class="benefits" data-reveal>
+        <p class="benefits-title"><svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg>Benefit paket premium</p>
+        <ul class="benefits-grid">
+          <li>
+            <span class="benefit-icon"><svg class="icon" aria-hidden="true"><use href="#i-infinity"/></svg></span>
+            <div><strong>Akses Permanen</strong><span>Sekali bayar, dipakai terus</span></div>
+          </li>
+          <li>
+            <span class="benefit-icon"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg></span>
+            <div><strong>Free Update 2x</strong><span>Update fitur setelah rilis</span></div>
+          </li>
+          <li>
+            <span class="benefit-icon"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>
+            <div><strong>Dokumentasi Lengkap</strong><span>SKILL.md, referensi, README</span></div>
+          </li>
+          <li>
+            <span class="benefit-icon"><svg class="icon" aria-hidden="true"><use href="#i-headset"/></svg></span>
+            <div><strong>Support Premium</strong><span>Bantuan langsung via WhatsApp</span></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cara kerja -->
+  <section id="cara-kerja" class="how" aria-labelledby="cara-kerja-title">
+    <div class="container how-grid">
+      <div class="how-intro" data-reveal>
+        <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg>Cara kerja</p>
+        <h2 class="section-title" id="cara-kerja-title">Recon dulu, baru nulis kode.</h2>
+        <p class="section-lead">King Scraper bukan template yang langsung nembak target. Agen diminta paham jenis situs, sumber data, proteksi, dan fitur yang benar-benar punya data dulu. Setelah itu baru scraper satu file dibangun dan diuji live.</p>
+        <div class="evidence">
+          <p class="evidence-label">Yang dicari agen sebelum bilang beres</p>
+          <ul class="evidence-list">
+            <li>[RECON] + STOP</li>
+            <li>node --check</li>
+            <li>smoke.js --modes=...</li>
+            <li>check-headers.js</li>
+            <li>[GAGAL] / [BELUM DITES]</li>
+          </ul>
+        </div>
+        <div class="tree" role="group" aria-label="Isi folder King Scraper versi premium">
+          <div class="tree-top">
+            <span class="tree-root"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>king-scraper/</span>
+            <span class="tree-badge">premium</span>
+          </div>
+          <div class="tree-body">
+            <div class="tree-group">
+              <div class="tree-row"><span class="tree-name">SKILL.md</span><span class="tree-desc">aturan inti + gate</span></div>
+              <div class="tree-row"><span class="tree-name">README.md</span><span class="tree-desc">cara pasang</span></div>
+            </div>
+            <div class="tree-group">
+              <div class="tree-row is-folder"><span class="tree-name">references/</span><span class="tree-desc">7 referensi</span></div>
+              <div class="tree-children">
+                <div class="tree-row"><span class="tree-name">interaksi.md</span><span class="tree-desc">kontrak [RECON]</span></div>
+                <div class="tree-row"><span class="tree-name">playbook.md</span><span class="tree-desc">paket mode situs</span></div>
+                <div class="tree-row"><span class="tree-name">proteksi.md</span><span class="tree-desc">Turnstile, signature</span></div>
+                <div class="tree-row"><span class="tree-name">workflow.md</span><span class="tree-desc">fase 0-9</span></div>
+                <div class="tree-row"><span class="tree-name">hls-crypto.md</span><span class="tree-desc">WASM, AES, HLS</span></div>
+                <div class="tree-row"><span class="tree-name">troubleshooting.md</span><span class="tree-desc">error + Windows</span></div>
+                <div class="tree-row"><span class="tree-name">eval.md</span><span class="tree-desc">8 skenario uji</span></div>
+              </div>
+            </div>
+            <div class="tree-group">
+              <div class="tree-row is-folder"><span class="tree-name">scripts/</span><span class="tree-desc">4 skrip</span></div>
+              <div class="tree-children">
+                <div class="tree-row"><span class="tree-name">recon.js</span><span class="tree-desc">probe read-only</span></div>
+                <div class="tree-row"><span class="tree-name">scaffold.js</span><span class="tree-desc">generator scraper</span></div>
+                <div class="tree-row"><span class="tree-name">smoke.js</span><span class="tree-desc">gerbang verifikasi</span></div>
+                <div class="tree-row"><span class="tree-name">check-headers.js</span><span class="tree-desc">cek header massal</span></div>
+              </div>
+            </div>
+            <div class="tree-group">
+              <div class="tree-row is-folder"><span class="tree-name">assets/</span><span class="tree-desc">1 template</span></div>
+              <div class="tree-children">
+                <div class="tree-row"><span class="tree-name">scraper.template.js</span><span class="tree-desc">template dasar</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ol class="steps">
+        <li class="step" data-reveal>
+          <span class="step-num" aria-hidden="true">01</span>
+          <div>
+            <h3>Nama developer diisi dulu</h3>
+            <p>Di versi premium, agen berhenti dan minta nama developer sebelum menyentuh kode. Nama itu yang masuk ke header <code>Developer</code> dan banner CLI. Di versi free, header terkunci <span class="mono">Vexalyn Dev</span> dan agen langsung jalan.</p>
+          </div>
+        </li>
+        <li class="step" data-reveal>
+          <span class="step-num" aria-hidden="true">02</span>
+          <div>
+            <h3>Recon read-only ke target</h3>
+            <p>Agen ambil homepage, <code>robots.txt</code>, <code>sitemap.xml</code>, lalu probe 1-2 endpoint kandidat. Stack, API kandidat, proteksi, dan navigasi dicatat. Belum ada kode scraper yang ditulis dan belum ada data banyak yang ditarik.</p>
+          </div>
+        </li>
+        <li class="step" data-reveal>
+          <span class="step-num" aria-hidden="true">03</span>
+          <div>
+            <h3>Cakupan dikunci sebelum gas</h3>
+            <p>Kalau prompt cuma nama situs, agen lapor blok <span class="mono">[RECON]</span> plus menu lalu berhenti sampai kamu jawab. Kalau kamu bilang "lengkap", agen ambil paket mode sesuai kategori situs. Kalau targetnya spesifik, agen langsung gas.</p>
+          </div>
+        </li>
+        <li class="step" data-reveal>
+          <span class="step-num" aria-hidden="true">04</span>
+          <div>
+            <h3>Scraper dibangun dari sumber yang benar</h3>
+            <p>Satu file Node.js dengan header standar, <code>http()</code> berbasis <code>curl.exe</code> dan sentinel, <code>API_BASE</code> dari hasil recon, input tervalidasi, CLI <code>--help</code>, ringkasan, envelope JSON, dan <code>module.exports</code>. Di premium, <code>scaffold.js</code> menyiapkan kerangkanya.</p>
+          </div>
+        </li>
+        <li class="step" data-reveal>
+          <span class="step-num" aria-hidden="true">05</span>
+          <div>
+            <h3>Semua mode diuji live</h3>
+            <p><code>smoke.js</code> mengecek header, <code>node --check</code>, <code>--help</code>, envelope, schema per mode, URL http(s) valid, field wajib, duplikasi, pagination, deteksi response HTML, dan regression <code>--mock</code>. Opsi khusus seperti <code>--page</code>, <code>--limit</code>, dan <code>--download</code> ikut dites.</p>
+          </div>
+        </li>
+        <li class="step" data-reveal>
+          <span class="step-num" aria-hidden="true">06</span>
+          <div>
+            <h3>Laporan apa adanya</h3>
+            <p>Mode yang lolos ditandai beres. Mode yang gagal atau belum dites ditulis <span class="mono">[GAGAL]</span> atau <span class="mono">[BELUM DITES]</span> beserta alasannya. Dokumentasi dan <code>--help</code> diperbarui, tidak ada klaim tanpa output nyata.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Kemampuan -->
+  <section id="fitur" class="capabilities" aria-labelledby="fitur-title">
+    <div class="container">
+      <div class="cap-head" data-reveal>
+        <div>
+          <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>Kemampuan</p>
+          <h2 class="section-title" id="fitur-title">Dari recon sampai verifikasi live.</h2>
+        </div>
+        <p class="section-lead">Recon, scraper satu file, dan verifikasi dasar ada di edisi free. Toolkit otomatis, bypass, signature, dan media ada di premium.</p>
+      </div>
+
+      <article class="cap-featured" data-reveal aria-labelledby="proteksi-title">
+        <div>
+          <p class="cap-tag"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Proteksi &amp; bypass, premium</p>
+          <h3 id="proteksi-title">Kalau target pasang challenge, agen punya urutan sendiri.</h3>
+          <p>Proteksi tidak diserang asal pakai browser. Response didiagnosis dulu, lalu agen naik dari level paling ringan yang cukup. Browser baru dipakai kalau challenge memang tidak bisa dilewati dengan header atau token.</p>
+          <ul class="cap-points">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Turnstile dan Cloudflare challenge: Playwright dengan persistent profile, lalu cookie <code>cf_clearance</code> dan UA yang sama dipakai ulang di <code>http()</code>.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Signature API dan app: X-Argus, X-Ladon, X-Gorgon, HMAC/RSA custom, signed API, lengkap dengan test vector.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Cookie, token, dan secret disimpan di env atau file temp. Tidak ada kredensial yang di-hardcode ke source.</span></li>
+          </ul>
+        </div>
+        <div class="ladder">
+          <div class="ladder-head"><span>Tangga proteksi</span><span>Mulai dari paling ringan</span></div>
+          <ol>
+            <li><span class="lvl">01</span><span class="lvl-name">Diagnosa response: status, header, body</span><span class="lvl-state">Semua edisi</span></li>
+            <li><span class="lvl">02</span><span class="lvl-name">Header gating: Referer, Origin, UA</span><span class="lvl-state">Semua edisi</span></li>
+            <li><span class="lvl">03</span><span class="lvl-name">Token, nonce, cookie dari user</span><span class="lvl-state">Semua edisi</span></li>
+            <li><span class="lvl">04</span><span class="lvl-name">Rate limit, retry, <code>--resolve</code></span><span class="lvl-state">Semua edisi</span></li>
+            <li><span class="lvl">05</span><span class="lvl-name">Signature dinamis API dan app</span><span class="lvl-state">Premium</span></li>
+            <li><span class="lvl">06</span><span class="lvl-name">Turnstile / Cloudflare challenge</span><span class="lvl-state">Premium</span></li>
+            <li class="is-skip"><span class="lvl">07</span><span class="lvl-name">DRM dan paywall</span><span class="lvl-state">Tidak pernah</span></li>
+          </ol>
+        </div>
+      </article>
+
+      <div class="cap-list">
+        <article class="cap-row" data-reveal>
+          <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-recon"/></svg></span>
+          <div>
+            <h3>Recon &amp; discovery</h3>
+            <span class="cap-file">recon.js</span> <span class="cap-file">free + premium</span>
+          </div>
+          <p>Probe read-only ke home, <code>robots.txt</code>, <code>sitemap.xml</code>, dan endpoint kandidat. Agen mendeteksi stack (SvelteKit, Next.js, Nuxt, WordPress, Shopify), API kandidat, form, script, media, proteksi, dan navigasi sebelum nulis kode.</p>
+        </article>
+        <article class="cap-row" data-reveal>
+          <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></span>
+          <div>
+            <h3>Scraper satu file yang rapi</h3>
+            <span class="cap-file">scaffold.js</span> <span class="cap-file">premium</span>
+          </div>
+          <p>Header standar, <code>http()</code> berbasis <code>curl.exe</code> dengan sentinel, <code>API_BASE</code> dari hasil recon, input tervalidasi dan ter-escape, CLI <code>--help</code>, ringkasan, envelope JSON, <code>module.exports</code>, dan mock seam untuk regression test.</p>
+        </article>
+        <article class="cap-row" data-reveal>
+          <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg></span>
+          <div>
+            <h3>Verifikasi sebelum ngaku beres</h3>
+            <span class="cap-file">smoke.js</span> <span class="cap-file">premium</span>
+          </div>
+          <p>Gerbang verifikasi berlapis: header, <code>node --check</code>, <code>--help</code>, marker JSON, envelope, schema per mode, URL valid, field wajib, duplikasi, pagination, deteksi response HTML, dan uji mock. Opsi khusus ikut dites live.</p>
+        </article>
+        <article class="cap-row" data-reveal>
+          <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span>
+          <div>
+            <h3>Bedah player, kripto, dan HLS</h3>
+            <span class="cap-file">hls-crypto.md</span> <span class="cap-file">premium</span>
+          </div>
+          <p>Reverse engineering player dan field map dinamis, pola kripto WASM, XOR, PBKDF2, AES, HLS/m3u8 lanjutan dengan decrypt AES-128, unduh segmen, playlist offline, remux ffmpeg, dan verifikasi ffprobe.</p>
+        </article>
+        <article class="cap-row" data-reveal>
+          <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>
+          <div>
+            <h3>Paket mode lengkap per kategori situs</h3>
+            <span class="cap-file">playbook.md</span> <span class="cap-file">premium</span>
+          </div>
+          <p>Taksonomi universal dan paket "lengkap" untuk 12 kategori situs. Untuk streaming: home, banner, search, filters, detail, episodes, watch, stream, schedule, download multi-server, plus fitur unik yang ada di navigasi.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Perbandingan -->
+  <section id="bandingkan" class="compare" aria-labelledby="bandingkan-title">
+    <div class="container">
+      <div class="compare-head" data-reveal>
+        <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg>Free vs Premium</p>
+        <h2 class="section-title" id="bandingkan-title">Apa yang kamu dapat di tiap edisi</h2>
+        <p class="section-lead">Edisi free cocok buat belajar scraping data publik. Premium membuka toolkit otomatis, bypass, media, dan header pakai nama developer kamu sendiri.</p>
+      </div>
+
+      <div class="table-wrap" data-reveal>
+        <table class="compare-table">
+          <caption class="sr-only">Perbandingan fitur King Scraper edisi free dan premium</caption>
+          <colgroup>
+            <col class="col-feature">
+            <col class="col-free">
+            <col class="col-premium">
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col" class="col-feature">Fitur</th>
+              <th scope="col" class="col-free">Free</th>
+              <th scope="col" class="col-premium">Premium</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="group-row"><th colspan="3" scope="colgroup">Lisensi &amp; identitas</th></tr>
+            <tr>
+              <td class="feature">Header <code>Developer</code> di file scraper</td>
+              <td data-label="Free"><span class="cell cell-lock"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span>Terkunci <code>Vexalyn Dev</code></span></span></td>
+              <td class="premium" data-label="Premium"><span class="cell cell-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Nama developer kamu sendiri</span></span></td>
+            </tr>
+            <tr>
+              <td class="feature">Banner CLI dan <code>module.exports.DEVELOPER</code></td>
+              <td data-label="Free"><span class="cell cell-lock"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span>Terkunci <code>Vexalyn Developer</code></span></span></td>
+              <td class="premium" data-label="Premium"><span class="cell cell-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Nama developer kamu sendiri</span></span></td>
+            </tr>
+
+            <tr class="group-row"><th colspan="3" scope="colgroup">Membangun scraper</th></tr>
+            <tr>
+              <td class="feature">Recon read-only dan laporan menu</td>
+              <td data-label="Free"><span class="cell cell-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Termasuk</span></span></td>
+              <td class="premium" data-label="Premium"><span class="cell cell-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Termasuk</span></span></td>
+            </tr>
+            <tr>
+              <td class="feature">Scraper satu file Node.js dan <code>curl.exe</code></td>
+              <td data-label="Free"><span class="cell cell-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Termasuk</span></span></td>
+              <td class="premium" data-label="Premium"><span class="cell cell-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Termasuk</span></span></td>
+            </tr>
+            <tr>
+              <td class="feature">Sumber data</td>
+              <td data-label="Free"><span class="cell"><span>API JSON, SSR, HTML, JSON-LD</span></span></td>
+              <td class="premium" data-label="Premium"><span class="cell"><span>Semua sumber free, plus API dan app tersigned</span></span></td>
+            </tr>
+            <tr>
+              <td class="feature">Mode dasar: home, search, filters, detail, pagination</td>
+              <td data-label="Free"><span class="cell cell-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Termasuk</span></span></td>
+              <td class="premium" data-label="Premium"><span class="cell cell-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Termasuk</span></span></td>
+            </tr>
+            <tr>
+              <td class="feature">Paket mode lengkap sesuai kategori situs</td>
+              <td data-label="Free"><span class="cell cell-lock"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span>Tidak termasuk</span></span></td>
+              <td class="premium" data-label="Premium"><span class="cell cell-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Termasuk</span></span></td>
+            </tr>
+            <tr>
+              <td class="feature">CLI, <code>module.exports</code>, envelope JSON, docs</td>
+              <td data-label="Free"><span class="cell cell-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Termasuk</span></span></td>
+              <td class="premium" data-label="Premium"><span class="cell cell-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Termasuk</span></span></td>
+            </tr>
+
+            <tr class="group-row"><th colspan="3" scope="colgroup">Toolkit &amp; verifikasi</th></tr>
+            <tr>
+              <td class="feature">Toolkit otomatis: <code>recon.js</code>, <code>scaffold.js</code>, <code>smoke.js</code>, <code>check-headers.js</code></td>
+              <td data-label="Free"><span class="cell cell-lock"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span>Tidak ada, alur manual</span></span></td>
+              <td class="premium" data-label="Premium"><span class="cell cell-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Termasuk</span></span></td>
+            </tr>
+            <tr>
+              <td class="feature">Template scraper dan 7 referensi lengkap</td>
+              <td data-label="Free"><span class="cell cell-lock"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span>Tidak ada</span></span></td>
+              <td class="premium" data-label="Premium"><span class="cell cell-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Termasuk</span></span></td>
+            </tr>
+            <tr>
+              <td class="feature">Verifikasi live</td>
+              <td data-label="Free"><span class="cell"><span>Basic: <code>node --check</code>, tes mode, error path</span></span></td>
+              <td class="premium" data-label="Premium"><span class="cell"><span>Lengkap: schema, URL, field wajib, duplikasi, pagination, mock</span></span></td>
+            </tr>
+
+            <tr class="group-row"><th colspan="3" scope="colgroup">Proteksi &amp; media</th></tr>
+            <tr>
+              <td class="feature">Proteksi dasar: header, cookie dari user, token halaman, retry, <code>--resolve</code></td>
+              <td data-label="Free"><span class="cell cell-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Termasuk</span></span></td>
+              <td class="premium" data-label="Premium"><span class="cell cell-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Termasuk</span></span></td>
+            </tr>
+            <tr>
+              <td class="feature">Bypass Turnstile dan Cloudflare challenge via browser</td>
+              <td data-label="Free"><span class="cell cell-lock"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span>Terkunci</span></span></td>
+              <td class="premium" data-label="Premium"><span class="cell cell-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Termasuk</span></span></td>
+            </tr>
+            <tr>
+              <td class="feature">Signature dinamis API dan app (X-Argus, X-Ladon, X-Gorgon)</td>
+              <td data-label="Free"><span class="cell cell-lock"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span>Terkunci</span></span></td>
+              <td class="premium" data-label="Premium"><span class="cell cell-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Termasuk</span></span></td>
+            </tr>
+            <tr>
+              <td class="feature">Reverse engineering player: WASM, XOR, PBKDF2, AES</td>
+              <td data-label="Free"><span class="cell cell-lock"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span>Terkunci</span></span></td>
+              <td class="premium" data-label="Premium"><span class="cell cell-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Termasuk</span></span></td>
+            </tr>
+            <tr>
+              <td class="feature">HLS/m3u8, download offline, ffmpeg dan ffprobe</td>
+              <td data-label="Free"><span class="cell cell-lock"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span>Terkunci</span></span></td>
+              <td class="premium" data-label="Premium"><span class="cell cell-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Termasuk</span></span></td>
+            </tr>
+            <tr>
+              <td class="feature">Bypass DRM dan paywall</td>
+              <td data-label="Free"><span class="cell cell-lock"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span>Tidak didukung</span></span></td>
+              <td class="premium" data-label="Premium"><span class="cell cell-lock"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span>Tidak didukung</span></span></td>
+            </tr>
+
+            <tr class="group-row"><th colspan="3" scope="colgroup">Update &amp; support</th></tr>
+            <tr>
+              <td class="feature">Free update 2x</td>
+              <td data-label="Free"><span class="cell cell-lock"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span>Tidak termasuk</span></span></td>
+              <td class="premium" data-label="Premium"><span class="cell cell-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Termasuk</span></span></td>
+            </tr>
+            <tr>
+              <td class="feature">Support premium via WhatsApp</td>
+              <td data-label="Free"><span class="cell cell-lock"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span>Tidak termasuk</span></span></td>
+              <td class="premium" data-label="Premium"><span class="cell cell-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Termasuk, langsung ke WhatsApp</span></span></td>
+            </tr>
+            <tr>
+              <td class="feature">Biaya dan akses</td>
+              <td data-label="Free"><span class="cell"><span>Gratis di GitHub</span></span></td>
+              <td class="premium" data-label="Premium"><span class="cell"><span>Sekali bayar, akses permanen</span></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="dual-cta">
+        <article class="cta-card" data-reveal aria-labelledby="cta-free-title">
+          <p class="cap-tag"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Edisi free</p>
+          <h3 id="cta-free-title">Coba dulu di GitHub</h3>
+          <p>Ambil skill edisi free, pasang di folder skills, lalu mulai dari data publik. Cocok buat belajar alur recon dan scraper satu file.</p>
+          <a class="btn btn-secondary" href="https://github.com/vexalyn-dev/king-scraper-free" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Buka king-scraper-free di GitHub
+          </a>
+        </article>
+        <article class="cta-card premium" data-reveal aria-labelledby="cta-premium-title">
+          <p class="cap-tag"><svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg>Edisi premium</p>
+          <h3 id="cta-premium-title">Buka semua fitur dan toolkit</h3>
+          <p>Bayar sekali via WhatsApp, isi nama developer kamu, lalu semua kemampuan di tabel aktif. Early Bird Rp29.000 untuk 20 pembeli pertama.</p>
+          <a class="btn btn-primary" href="https://wa.me/6283898980808?text=Halo%20King-Scraper%2C%20saya%20mau%20beli%20King%20Scraper%20Premium." target="_blank" rel="noopener noreferrer">
+            <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Beli Premium via WhatsApp
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="faq" aria-labelledby="faq-title">
+    <div class="container faq-grid">
+      <div class="faq-intro" data-reveal>
+        <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>FAQ</p>
+        <h2 class="section-title" id="faq-title">Pertanyaan yang sering masuk</h2>
+        <p class="section-lead">Jawaban singkat soal lisensi, isi paket, pemasangan, dan batasan yang perlu kamu tahu sebelum beli.</p>
+        <p class="faq-contact">Belum terjawab? Chat WhatsApp <a href="https://wa.me/6283898980808?text=Halo%20King-Scraper%2C%20saya%20mau%20tanya%20soal%20King%20Scraper." target="_blank" rel="noopener noreferrer">083898980808</a>.</p>
+      </div>
+
+      <div class="faq-list" data-reveal>
+        <details class="faq-item" name="faq" open>
+          <summary>
+            <span>Apa bedanya versi free dan premium?</span>
+            <span class="faq-icon"><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span>
+          </summary>
+          <div class="faq-a">
+            <p>Edisi free ada di GitHub dan cukup buat scraping data publik standar: recon, scraper satu file, mode dasar, CLI, dan verifikasi basic. Header <code>Developer</code> terkunci <code>Vexalyn Dev</code> dan toolkit otomatis tidak ada. Premium membuka toolkit lengkap, bypass Turnstile dan Cloudflare, signature API dan app, HLS dan ffmpeg, paket mode penuh, header pakai nama kamu, free update 2x, dan support WhatsApp.</p>
+          </div>
+        </details>
+        <details class="faq-item" name="faq">
+          <summary>
+            <span>Harga Early Bird Rp29.000 berlaku sampai kapan?</span>
+            <span class="faq-icon"><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span>
+          </summary>
+          <div class="faq-a">
+            <p>Sampai 20 pembeli pertama terisi. Setelah kuota habis, harga kembali Rp49.000. Keduanya sekali bayar untuk akses permanen dengan benefit yang sama: free update 2x, dokumentasi lengkap, dan support premium.</p>
+          </div>
+        </details>
+        <details class="faq-item" name="faq">
+          <summary>
+            <span>Bagaimana cara beli dan menerima filenya?</span>
+            <span class="faq-icon"><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span>
+          </summary>
+          <div class="faq-a">
+            <p>Semua lewat WhatsApp <a href="https://wa.me/6283898980808?text=Halo%20King-Scraper%2C%20saya%20mau%20beli%20King%20Scraper%20Premium." target="_blank" rel="noopener noreferrer">083898980808</a>. Chat dulu untuk cek kuota Early Bird, lalu ikuti langkah pembayaran dan pengiriman file dari admin King-Scraper.</p>
+          </div>
+        </details>
+        <details class="faq-item" name="faq">
+          <summary>
+            <span>Apakah butuh <code>npm install</code>?</span>
+            <span class="faq-icon"><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span>
+          </summary>
+          <div class="faq-a">
+            <p>Untuk toolkit tidak. <code>recon.js</code>, <code>scaffold.js</code>, <code>smoke.js</code>, dan <code>check-headers.js</code> cuma pakai Node.js built-in dan <code>curl.exe</code>. Playwright baru dibutuhkan kalau target memakai Turnstile atau Cloudflare challenge dan sesi browser perlu diambil.</p>
+          </div>
+        </details>
+        <details class="faq-item" name="faq">
+          <summary>
+            <span>Apakah bisa dipasang di OpenCode?</span>
+            <span class="faq-icon"><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span>
+          </summary>
+          <div class="faq-a">
+            <p>Bisa. README menjelaskan pemasangan global di folder skills OpenCode dan per project di <code>.opencode/skills/king-scraper/</code>. Agen lain yang membaca <code>SKILL.md</code> bisa memakai isi folder yang sama, dengan cara pemasangan mengikuti agen masing-masing.</p>
+          </div>
+        </details>
+        <details class="faq-item" name="faq">
+          <summary>
+            <span>Apakah header Developer di versi free bisa diganti?</span>
+            <span class="faq-icon"><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span>
+          </summary>
+          <div class="faq-a">
+            <p>Tidak. Header edisi free terkunci <code>Vexalyn Dev</code> dan banner CLI memakai <code>Vexalyn Developer</code>. Kalau mau header dan banner pakai nama developer kamu sendiri, ambil versi premium. Credit toolkit di envelope JSON tetap <code>Vexalyn Developer</code> di kedua edisi.</p>
+          </div>
+        </details>
+        <details class="faq-item" name="faq">
+          <summary>
+            <span>Apakah bisa bypass DRM atau paywall?</span>
+            <span class="faq-icon"><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span>
+          </summary>
+          <div class="faq-a">
+            <p>Tidak. Edisi free maupun premium tidak mendukung bypass DRM atau paywall, dan tidak memakai cookie orang lain. Yang ditangani cuma proteksi teknis seperti header, challenge, signature, dan enkripsi player.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA akhir -->
+  <section class="final-wrap" aria-labelledby="final-title">
+    <div class="container">
+      <div class="final-panel" data-reveal>
+        <div>
+          <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg>Mulai sekarang</p>
+          <h2 id="final-title">Ambil versi free, atau buka semua fitur lewat WhatsApp.</h2>
+          <p>Coba dulu di GitHub kalau cuma butuh scraping data publik. Kalau mau toolkit otomatis, bypass, HLS, dan header pakai nama developer kamu sendiri, ambil premium sebelum kuota Early Bird habis.</p>
+        </div>
+        <div class="final-actions">
+          <a class="btn btn-primary" href="https://wa.me/6283898980808?text=Halo%20King-Scraper%2C%20saya%20mau%20ambil%20King%20Scraper%20Premium%20Early%20Bird%20Rp29.000." target="_blank" rel="noopener noreferrer">
+            <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Beli Premium via WhatsApp
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/vexalyn-dev/king-scraper-free" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Ambil Versi Free di GitHub
+          </a>
+          <p class="final-note">Early Bird <strong>Rp29.000</strong> untuk 20 pembeli pertama. Harga normal Rp49.000, akses permanen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="/King-Scraper, kembali ke atas">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><use href="#i-brand"/></svg>
+          <span class="brand-name"><span class="brand-slash">/</span>King-Scraper</span>
+        </a>
+        <p>Skill web scraping Node.js untuk agen AI. Recon dulu, pahami target, bangun scraper satu file, lalu verifikasi live sebelum ngaku beres.</p>
+        <a class="footer-repo" href="https://github.com/vexalyn-dev/king-scraper-free" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+          <span>github.com/vexalyn-dev/king-scraper-free</span>
+        </a>
+      </div>
+      <nav class="footer-col" aria-label="Navigasi footer">
+        <h3>Navigasi</h3>
+        <ul>
+          <li><a href="#harga">Harga</a></li>
+          <li><a href="#cara-kerja">Cara kerja</a></li>
+          <li><a href="#fitur">Kemampuan</a></li>
+          <li><a href="#bandingkan">Free vs Premium</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h3>Kontak &amp; lisensi</h3>
+        <ul>
+          <li>
+            <a href="https://wa.me/6283898980808?text=Halo%20King-Scraper%2C%20saya%20mau%20tanya%20soal%20King%20Scraper." target="_blank" rel="noopener noreferrer">
+              <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+              <span>WhatsApp <span class="wa-number">083898980808</span></span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/vexalyn-dev/king-scraper-free" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+              <span>Repo king-scraper-free</span>
+            </a>
+          </li>
+          <li>
+            <button type="button" data-copy="083898980808">
+              <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+              <span data-copy-label>Salin nomor WhatsApp</span>
+            </button>
+          </li>
+        </ul>
+        <p class="copy-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-tagline">Build &bull; Scrape &bull; Automate</p>
+      <div class="footer-meta">
+        <span><strong>/King-Scraper</strong> | 2026</span>
+        <span>/king-scraper by vexalyn</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<aside class="cta-bar" aria-label="Aksi cepat King Scraper">
+  <div class="container cta-bar-inner">
+    <a class="bar-contact" href="https://wa.me/6283898980808?text=Halo%20King-Scraper%2C%20saya%20mau%20tanya%20soal%20King%20Scraper%20Premium." target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp King-Scraper di 083898980808">
+      <span class="bar-wa"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></span>
+      <span>
+        <small>Order premium via WhatsApp</small>
+        <strong>083898980808</strong>
+      </span>
+    </a>
+    <div class="bar-brand" aria-hidden="true">
+      <svg class="brand-mark" viewBox="0 0 40 40"><use href="#i-brand"/></svg>
+      <div>
+        <strong><span class="brand-slash">/</span>King-Scraper</strong>
+        <small>King Scraper Premium</small>
+      </div>
+    </div>
+    <a class="btn btn-primary" href="https://wa.me/6283898980808?text=Halo%20King-Scraper%2C%20saya%20mau%20ambil%20King%20Scraper%20Premium%20Early%20Bird%20Rp29.000." target="_blank" rel="noopener noreferrer" aria-label="Get It Now, beli King Scraper Premium via WhatsApp">
+      <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Get It Now
+    </a>
+    <button class="bar-close" type="button" aria-label="Tutup bilah aksi cepat">
+      <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+  </div>
+</aside>
+
+<script>
+(function () {
+  "use strict";
+
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Menu mobile: buka/tutup, tutup saat link diklik, Escape, klik luar, dan reset di desktop */
+  var toggle = document.querySelector(".menu-toggle");
+  var mobileNav = document.getElementById("mobile-nav");
+  if (toggle && mobileNav) {
+    var setMenu = function (open) {
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Tutup menu navigasi" : "Buka menu navigasi");
+      mobileNav.hidden = !open;
+    };
+    toggle.addEventListener("click", function () {
+      setMenu(toggle.getAttribute("aria-expanded") !== "true");
+    });
+    mobileNav.addEventListener("click", function (event) {
+      if (event.target.closest("a")) setMenu(false);
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+        setMenu(false);
+        toggle.focus();
+      }
+    });
+    document.addEventListener("click", function (event) {
+      if (toggle.getAttribute("aria-expanded") !== "true") return;
+      if (toggle.contains(event.target) || mobileNav.contains(event.target)) return;
+      setMenu(false);
+    });
+    var desktop = window.matchMedia("(min-width: 981px)");
+    var onBreakpoint = function (event) {
+      if (event.matches) setMenu(false);
+    };
+    if (desktop.addEventListener) desktop.addEventListener("change", onBreakpoint);
+    else if (desktop.addListener) desktop.addListener(onBreakpoint);
+  }
+
+  /* Stagger delay untuk daftar teknis (folder tree, tangga proteksi, evidence chips) */
+  if (!reduceMotion) {
+    [".tree-row", ".ladder li", ".evidence-list li"].forEach(function (selector) {
+      Array.prototype.forEach.call(document.querySelectorAll(selector), function (el, idx) {
+        el.style.setProperty("--stagger", Math.min(idx * 45, 540) + "ms");
+      });
+    });
+  }
+
+  /* Reveal saat masuk viewport. Tanpa IntersectionObserver atau dengan reduced motion, semua langsung tampil. */
+  var revealItems = Array.prototype.slice.call(document.querySelectorAll("[data-reveal]"));
+  if (!("IntersectionObserver" in window) || reduceMotion) {
+    revealItems.forEach(function (el) { el.classList.add("is-visible"); });
+  } else {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -48px 0px", threshold: 0 });
+    revealItems.forEach(function (el) { observer.observe(el); });
+  }
+
+  /* Header floating island + sliding liquid pill + cursor rim spotlight */
+  var siteHeader = document.querySelector(".site-header");
+  var headerInner = siteHeader ? siteHeader.querySelector(".header-inner") : null;
+  var siteNav = document.querySelector(".site-nav");
+  var navPill = siteNav ? siteNav.querySelector(".nav-pill") : null;
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".site-nav a[href^='#']"));
+  var finePointer = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var scrollTicking = false;
+  var hoveredLink = null;
+
+  var movePill = function (el) {
+    if (!navPill || !el) return;
+    navPill.style.setProperty("--pill-x", el.offsetLeft + "px");
+    navPill.style.setProperty("--pill-w", el.offsetWidth + "px");
+    navPill.classList.add("is-ready");
+  };
+
+  var syncPill = function () {
+    if (!navPill) return;
+    var target = hoveredLink || document.querySelector(".site-nav a.is-active");
+    if (target) movePill(target);
+    else navPill.classList.remove("is-ready");
+  };
+
+  var updateScrollUI = function () {
+    var y = window.scrollY || window.pageYOffset || 0;
+    var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    var progress = maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0;
+    if (siteHeader && headerInner) {
+      siteHeader.classList.toggle("is-scrolled", y > 24);
+      headerInner.style.setProperty("--scroll-progress", progress.toFixed(4));
+    }
+    if (y <= 24 && !hoveredLink) {
+      navLinks.forEach(function (a) { a.classList.remove("is-active"); });
+      if (navPill) navPill.classList.remove("is-ready");
+    }
+    scrollTicking = false;
+  };
+  updateScrollUI();
+  window.addEventListener("scroll", function () {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      window.requestAnimationFrame(updateScrollUI);
+    }
+  }, { passive: true });
+  window.addEventListener("resize", syncPill, { passive: true });
+
+  if (siteNav && navPill) {
+    navLinks.forEach(function (link) {
+      link.addEventListener("pointerenter", function () {
+        hoveredLink = link;
+        movePill(link);
+      });
+    });
+    siteNav.addEventListener("pointerleave", function () {
+      hoveredLink = null;
+      syncPill();
+    });
+  }
+
+  if ("IntersectionObserver" in window && navLinks.length) {
+    var linkById = {};
+    navLinks.forEach(function (link) {
+      var id = link.getAttribute("href").slice(1);
+      if (id) linkById[id] = link;
+    });
+    var navObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          navLinks.forEach(function (a) { a.classList.remove("is-active"); });
+          var active = linkById[entry.target.id];
+          if (active) active.classList.add("is-active");
+          if (!hoveredLink) syncPill();
+        }
+      });
+    }, { rootMargin: "-35% 0px -55% 0px", threshold: 0 });
+    Object.keys(linkById).forEach(function (id) {
+      var sec = document.getElementById(id);
+      if (sec) navObserver.observe(sec);
+    });
+  }
+
+  if (headerInner && finePointer && !reduceMotion) {
+    var headerFrame = null;
+    var hx = 0;
+    headerInner.addEventListener("pointermove", function (event) {
+      var rect = headerInner.getBoundingClientRect();
+      hx = event.clientX - rect.left;
+      if (headerFrame === null) {
+        headerFrame = window.requestAnimationFrame(function () {
+          headerInner.style.setProperty("--hx", hx.toFixed(1) + "px");
+          headerFrame = null;
+        });
+      }
+    });
+  }
+
+  /* Tilt visual hero & cursor spotlight card, hanya untuk pointer presisi dan tanpa reduced motion */
+  var visual = document.querySelector(".hero-visual");
+  if (visual && finePointer && !reduceMotion) {
+    var frame = null;
+    var targetX = 0;
+    var targetY = 0;
+    var applyTilt = function () {
+      visual.style.setProperty("--rx", targetX.toFixed(3));
+      visual.style.setProperty("--ry", targetY.toFixed(3));
+      frame = null;
+    };
+    var queueTilt = function () {
+      if (frame === null) frame = window.requestAnimationFrame(applyTilt);
+    };
+    visual.addEventListener("pointermove", function (event) {
+      var rect = visual.getBoundingClientRect();
+      targetX = (event.clientX - rect.left) / rect.width - 0.5;
+      targetY = (event.clientY - rect.top) / rect.height - 0.5;
+      queueTilt();
+    });
+    visual.addEventListener("pointerleave", function () {
+      targetX = 0;
+      targetY = 0;
+      queueTilt();
+    });
+  }
+
+  if (finePointer && !reduceMotion) {
+    Array.prototype.forEach.call(document.querySelectorAll(".price-card, .cta-card, .cap-featured, .final-panel"), function (card) {
+      var cardFrame = null;
+      var mx = 0;
+      var my = 0;
+      card.addEventListener("pointermove", function (event) {
+        var rect = card.getBoundingClientRect();
+        mx = event.clientX - rect.left;
+        my = event.clientY - rect.top;
+        if (cardFrame === null) {
+          cardFrame = window.requestAnimationFrame(function () {
+            card.style.setProperty("--mx", mx.toFixed(1) + "px");
+            card.style.setProperty("--my", my.toFixed(1) + "px");
+            cardFrame = null;
+          });
+        }
+      });
+    });
+  }
+
+  /* CTA bar: bisa ditutup user; state disimpan agar tidak muncul lagi saat kunjungan berikutnya */
+  var ctaBar = document.querySelector(".cta-bar");
+  var barClose = ctaBar ? ctaBar.querySelector(".bar-close") : null;
+  if (ctaBar && barClose) {
+    var ctaClosed = false;
+    try { ctaClosed = window.localStorage.getItem("ksCtaBarClosed") === "1"; } catch (error) { ctaClosed = false; }
+    ctaBar.classList.toggle("is-closed", ctaClosed);
+    if (ctaClosed && !reduceMotion) {
+      ctaBar.style.transition = "none";
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(function () { ctaBar.style.transition = ""; });
+      });
+    }
+    barClose.addEventListener("click", function () {
+      ctaClosed = !ctaClosed;
+      ctaBar.classList.toggle("is-closed", ctaClosed);
+      try { window.localStorage.setItem("ksCtaBarClosed", ctaClosed ? "1" : "0"); } catch (error) {}
+    });
+  }
+
+  /* Salin nomor WhatsApp dengan feedback visual dan aria-live */
+  var copyBtn = document.querySelector("[data-copy]");
+  var copyStatus = document.querySelector(".copy-status");
+  if (copyBtn) {
+    var copyLabel = copyBtn.querySelector("[data-copy-label]");
+    var defaultLabel = copyLabel ? copyLabel.textContent : "";
+    var resetTimer = null;
+    var reportCopy = function (ok) {
+      if (copyLabel) copyLabel.textContent = ok ? "Nomor tersalin" : "Gagal menyalin, salin manual";
+      if (copyStatus) {
+        copyStatus.textContent = ok
+          ? "Nomor WhatsApp tersalin: 083898980808"
+          : "Clipboard tidak tersedia. Salin manual: 083898980808";
+      }
+      window.clearTimeout(resetTimer);
+      resetTimer = window.setTimeout(function () {
+        if (copyLabel) copyLabel.textContent = defaultLabel;
+        if (copyStatus) copyStatus.textContent = "";
+      }, 4000);
+    };
+    var fallbackCopy = function (text) {
+      var area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.top = "-1000px";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (error) { ok = false; }
+      document.body.removeChild(area);
+      copyBtn.focus();
+      return ok;
+    };
+    copyBtn.addEventListener("click", function () {
+      var text = copyBtn.getAttribute("data-copy") || "";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          reportCopy(true);
+        }).catch(function () {
+          reportCopy(fallbackCopy(text));
+        });
+      } else {
+        reportCopy(fallbackCopy(text));
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
