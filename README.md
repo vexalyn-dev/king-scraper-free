@@ -64,6 +64,24 @@ Catatan:
 - Jangan commit cookie/token/secret ke kode atau docs — pakai temp file atau env var.
 - Tanggung jawab pemakaian ada di pengguna.
 
+## King Scraper Premium
+
+![King Scraper Premium — Vexalyn Store](./poster.png)
+
+Udah capek bikin scraper dari nol dan nebak-nebak proteksinya? **King Scraper Premium** bikin lo **auto jadi sepuh** di dunia scraping — tinggal pake, langsung jalan, dan lain-lain.
+
+**Yang lo dapet:**
+
+- **Recon & Discovery** — paham target sebelum scraping
+- **Advanced Scraper Template** — siap pake & gampang dikustomisasi
+- **Bypass Proteksi** — Cloudflare, Turnstile, & lainnya
+- **Automated Testing** — pastikan hasil selalu akurat
+- **Akses permanen** + free update 2x + dokumentasi lengkap + support premium
+
+**Harga: Rp29.000** (early bird, harga normal Rp49.000)
+
+Pesan sekarang via WA: **0838-9898-0808** → [wa.me/6283898980808](https://wa.me/6283898980808)
+
 ## Kredit & hak cipta
 
 | | |
