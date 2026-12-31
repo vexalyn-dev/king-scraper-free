@@ -529,6 +529,7 @@ code { font-family: var(--mono); }
 .cap-points { display: grid; gap: 10px; margin-top: 20px; }
 .cap-points li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.9rem; line-height: 1.55; color: var(--text-soft); }
 .cap-points .icon { width: 17px; height: 17px; margin-top: 3px; color: var(--accent-soft); }
+.cap-featured .cap-note { margin-top: 18px; padding: 11px 13px; border-radius: var(--radius-sm, 12px); border: 1px solid var(--line-soft); background: rgba(166, 120, 255, 0.06); font-size: 0.84rem; line-height: 1.6; color: var(--text-muted); }
 .ladder { border-radius: var(--radius-lg); border: 1px solid var(--line); background: #0c0915; overflow: hidden; }
 .ladder-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 16px; border-bottom: 1px solid var(--line); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
 .ladder-head span:last-child { color: var(--accent-soft); }
@@ -1060,7 +1061,7 @@ td.premium .cell { color: var(--text); }
           </li>
           <li data-reveal style="--delay:240ms">
             <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
-            <div><strong>Bypass Proteksi <span class="tag-edition">premium</span></strong><span>Turnstile, Cloudflare challenge, signature API, cookie + UA reuse.</span></div>
+            <div><strong>Bypass Proteksi <span class="tag-edition">premium</span></strong><span>Turnstile, Cloudflare, WAF bot manager, signature API, TLS/JA3 spoof, stealth dan spoof fingerprint, CDP Chrome asli, harvest cookie + UA.</span></div>
           </li>
           <li data-reveal style="--delay:280ms">
             <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg></span>
@@ -1136,7 +1137,7 @@ td.premium .cell { color: var(--text); }
           </div>
           <p class="price-sub">Hemat <strong>Rp20.000</strong> dari harga normal. Kuota 20 pembeli pertama, setelah habis harga kembali Rp49.000.</p>
           <ul class="price-list">
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Semua fitur premium: bypass Turnstile/Cloudflare, signature API, HLS, toolkit otomatis</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Semua fitur premium: bypass Turnstile/Cloudflare dan WAF, TLS/JA3 spoof, stealth dan spoof fingerprint, CDP, signature API, HLS, toolkit otomatis</li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Header Developer bebas pakai nama kamu</li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Akses permanen, free update 2x, support premium</li>
           </ul>
@@ -1154,7 +1155,7 @@ td.premium .cell { color: var(--text); }
           </div>
           <p class="price-sub">Harga normal setelah kuota Early Bird habis.</p>
           <ul class="price-list">
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Semua fitur premium: bypass Turnstile/Cloudflare, signature API, HLS, toolkit otomatis</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Semua fitur premium: bypass Turnstile/Cloudflare dan WAF, TLS/JA3 spoof, stealth dan spoof fingerprint, CDP, signature API, HLS, toolkit otomatis</li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Header Developer bebas pakai nama kamu</li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Akses permanen, free update 2x, support premium</li>
           </ul>
@@ -1227,22 +1228,25 @@ td.premium .cell { color: var(--text); }
               <div class="tree-row"><span class="tree-name">README.md</span><span class="tree-desc">cara pasang</span></div>
             </div>
             <div class="tree-group">
-              <div class="tree-row is-folder"><span class="tree-name">references/</span><span class="tree-desc">7 referensi</span></div>
+              <div class="tree-row is-folder"><span class="tree-name">references/</span><span class="tree-desc">8 referensi</span></div>
               <div class="tree-children">
                 <div class="tree-row"><span class="tree-name">interaksi.md</span><span class="tree-desc">kontrak [RECON]</span></div>
                 <div class="tree-row"><span class="tree-name">playbook.md</span><span class="tree-desc">paket mode situs</span></div>
-                <div class="tree-row"><span class="tree-name">proteksi.md</span><span class="tree-desc">Turnstile, signature</span></div>
+                <div class="tree-row"><span class="tree-name">proteksi.md</span><span class="tree-desc">WAF, TLS/JA3, signature</span></div>
+                <div class="tree-row"><span class="tree-name">headless.md</span><span class="tree-desc">stealth, CDP, browser</span></div>
                 <div class="tree-row"><span class="tree-name">workflow.md</span><span class="tree-desc">fase 0-9</span></div>
                 <div class="tree-row"><span class="tree-name">hls-crypto.md</span><span class="tree-desc">WASM, AES, HLS</span></div>
                 <div class="tree-row"><span class="tree-name">troubleshooting.md</span><span class="tree-desc">error + Windows</span></div>
-                <div class="tree-row"><span class="tree-name">eval.md</span><span class="tree-desc">8 skenario uji</span></div>
+                <div class="tree-row"><span class="tree-name">eval.md</span><span class="tree-desc">18 skenario uji</span></div>
               </div>
             </div>
             <div class="tree-group">
-              <div class="tree-row is-folder"><span class="tree-name">scripts/</span><span class="tree-desc">4 skrip</span></div>
+              <div class="tree-row is-folder"><span class="tree-name">scripts/</span><span class="tree-desc">6 skrip</span></div>
               <div class="tree-children">
-                <div class="tree-row"><span class="tree-name">recon.js</span><span class="tree-desc">probe read-only</span></div>
-                <div class="tree-row"><span class="tree-name">scaffold.js</span><span class="tree-desc">generator scraper</span></div>
+                <div class="tree-row"><span class="tree-name">recon.js</span><span class="tree-desc">probe + deteksi WAF</span></div>
+                <div class="tree-row"><span class="tree-name">harvest.js</span><span class="tree-desc">stealth, spoof, CDP</span></div>
+                <div class="tree-row"><span class="tree-name">tls-setup.js</span><span class="tree-desc">TLS/JA3 curl-impersonate</span></div>
+                <div class="tree-row"><span class="tree-name">scaffold.js</span><span class="tree-desc">generator + backoff + TLS</span></div>
                 <div class="tree-row"><span class="tree-name">smoke.js</span><span class="tree-desc">gerbang verifikasi</span></div>
                 <div class="tree-row"><span class="tree-name">check-headers.js</span><span class="tree-desc">cek header massal</span></div>
               </div>
@@ -1319,12 +1323,16 @@ td.premium .cell { color: var(--text); }
         <div>
           <p class="cap-tag"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Proteksi &amp; bypass, premium</p>
           <h3 id="proteksi-title">Kalau target pasang challenge, agen punya urutan sendiri.</h3>
-          <p>Proteksi tidak diserang asal pakai browser. Response didiagnosis dulu, lalu agen naik dari level paling ringan yang cukup. Browser baru dipakai kalau challenge memang tidak bisa dilewati dengan header atau token.</p>
+          <p>Proteksi tidak diserang asal pakai browser. Response didiagnosis dulu dari header, status, dan body, lalu agen naik dari level paling ringan yang cukup. Browser dan TLS profile baru dipakai kalau challenge memang tidak bisa dilewati dengan header atau token.</p>
           <ul class="cap-points">
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Turnstile dan Cloudflare challenge: Playwright dengan persistent profile, lalu cookie <code>cf_clearance</code> dan UA yang sama dipakai ulang di <code>http()</code>.</span></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Signature API dan app: X-Argus, X-Ladon, X-Gorgon, HMAC/RSA custom, signed API, lengkap dengan test vector.</span></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Cookie, token, dan secret disimpan di env atau file temp. Tidak ada kredensial yang di-hardcode ke source.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><code>recon.js</code> mendeteksi Cloudflare challenge, Turnstile, Akamai, PerimeterX/HUMAN, DataDome, Imperva, Kasada, AWS WAF, Queue-it, rate limit, dan endpoint GraphQL, lalu memberi rekomendasi level.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><code>harvest.js</code> membuka target dengan Playwright dan persistent profile, menunggu challenge lewat, lalu menyimpan cookie + UA ke file temp dan menguji ulang lewat curl. Cookie buatan browser dipakai di <code>http()</code> dengan IP dan UA yang sama.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Anti-detect: <code>--stealth</code> menutup <code>navigator.webdriver</code>, <code>HeadlessChrome</code>, dan renderer WebGL software; <code>--spoof-fingerprint</code> menyamakan platform, hardware, WebGL, plus noise canvas dan audio dari seed tetap; <code>--fingerprint</code> mengaudit hasilnya. <code>--cdp</code> memakai Chrome asli milik user tanpa menutup browsernya.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>TLS dan HTTP/2 fingerprint: <code>tls-setup.js</code> mengunduh curl-impersonate resmi, lalu <code>http()</code> memakai <code>--tls=chrome152</code> supaya JA3/JA4 dan urutan header lebih mirip Chrome. Tanpa flag itu, perilaku curl tetap sama.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Signature API dan app: X-Argus, X-Ladon, X-Gorgon, HMAC/RSA custom, signed API, lengkap dengan hooking <code>fetch</code>, <code>XHR</code>, dan <code>crypto.subtle</code> plus test vector.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Rate limit dihormati: <code>Retry-After</code>, exponential backoff plus jitter, dan rate limiter di <code>http()</code>. Cookie, token, dan secret disimpan di env atau file temp, tidak di-hardcode ke source.</span></li>
           </ul>
+          <p class="cap-note">Batas jujur: stealth, spoof fingerprint, CDP, dan TLS profile membantu banyak WAF, tapi sensor bot manager kelas berat seperti DataDome, Kasada, Akamai, PerimeterX, dan Imperva tidak dijamin lolos. Kalau tetap ditolak, agen melapor apa adanya.</p>
         </div>
         <div class="ladder">
           <div class="ladder-head"><span>Tangga proteksi</span><span>Mulai dari paling ringan</span></div>
@@ -1334,8 +1342,9 @@ td.premium .cell { color: var(--text); }
             <li><span class="lvl">03</span><span class="lvl-name">Token, nonce, cookie dari user</span><span class="lvl-state">Semua edisi</span></li>
             <li><span class="lvl">04</span><span class="lvl-name">Rate limit, retry, <code>--resolve</code></span><span class="lvl-state">Semua edisi</span></li>
             <li><span class="lvl">05</span><span class="lvl-name">Signature dinamis API dan app</span><span class="lvl-state">Premium</span></li>
-            <li><span class="lvl">06</span><span class="lvl-name">Turnstile / Cloudflare challenge</span><span class="lvl-state">Premium</span></li>
-            <li class="is-skip"><span class="lvl">07</span><span class="lvl-name">DRM dan paywall</span><span class="lvl-state">Tidak pernah</span></li>
+            <li><span class="lvl">06</span><span class="lvl-name">Turnstile, Cloudflare, WAF bot manager, TLS/JA3</span><span class="lvl-state">Premium</span></li>
+            <li><span class="lvl">07</span><span class="lvl-name">Fallback headless: stealth, spoof fingerprint, CDP</span><span class="lvl-state">Premium</span></li>
+            <li class="is-skip"><span class="lvl">08</span><span class="lvl-name">DRM dan paywall</span><span class="lvl-state">Tidak pernah</span></li>
           </ol>
         </div>
       </article>
@@ -1347,7 +1356,23 @@ td.premium .cell { color: var(--text); }
             <h3>Recon &amp; discovery</h3>
             <span class="cap-file">recon.js</span> <span class="cap-file">free + premium</span>
           </div>
-          <p>Probe read-only ke home, <code>robots.txt</code>, <code>sitemap.xml</code>, dan endpoint kandidat. Agen mendeteksi stack (SvelteKit, Next.js, Nuxt, WordPress, Shopify), API kandidat, form, script, media, proteksi, dan navigasi sebelum nulis kode.</p>
+          <p>Probe read-only ke home, <code>robots.txt</code>, <code>sitemap.xml</code>, dan endpoint kandidat. Agen mendeteksi stack (SvelteKit, Next.js, Nuxt, WordPress, Shopify), API kandidat, form, script, media, navigasi, sampai proteksi dari header + status + body (Cloudflare, Turnstile, Akamai, PerimeterX/HUMAN, DataDome, Imperva, Kasada, AWS WAF, Queue-it, rate limit) plus probe endpoint GraphQL dan rekomendasi level.</p>
+        </article>
+        <article class="cap-row" data-reveal>
+          <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+          <div>
+            <h3>Panen cookie, stealth, dan CDP</h3>
+            <span class="cap-file">harvest.js</span> <span class="cap-file">premium</span>
+          </div>
+          <p>Playwright headed dengan persistent profile, channel Chrome atau Edge, menunggu challenge lewat, lalu menyimpan <code>cookie_header</code> dan <code>user_agent</code> ke file temp. Sesi diuji ulang lewat curl, dan mode <code>--check</code> mengecek sesi tersimpan tanpa membuka browser. Opsi <code>--stealth</code>, <code>--spoof-fingerprint</code> (seed dan preset tersimpan di profil), <code>--fingerprint</code> untuk audit, dan <code>--cdp</code> ke Chrome asli milik user.</p>
+        </article>
+        <article class="cap-row" data-reveal>
+          <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+          <div>
+            <h3>TLS dan JA3/JA4 spoof</h3>
+            <span class="cap-file">tls-setup.js</span> <span class="cap-file">premium</span>
+          </div>
+          <p>Unduh curl-impersonate resmi ke folder temp, lalu <code>http()</code> memakai <code>--impersonate</code> lewat <code>--tls=chrome152</code> atau env <code>KS_TLS_PROFILE</code>. Profil Chrome menyamakan sidik jari TLS, JA3/JA4, dan HTTP/2, sementara UA dan cookie tetap bisa diambil dari sesi harvest. Tanpa flag TLS, curl berjalan seperti biasa.</p>
         </article>
         <article class="cap-row" data-reveal>
           <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></span>
@@ -1355,7 +1380,7 @@ td.premium .cell { color: var(--text); }
             <h3>Scraper satu file yang rapi</h3>
             <span class="cap-file">scaffold.js</span> <span class="cap-file">premium</span>
           </div>
-          <p>Header standar, <code>http()</code> berbasis <code>curl.exe</code> dengan sentinel, <code>API_BASE</code> dari hasil recon, input tervalidasi dan ter-escape, CLI <code>--help</code>, ringkasan, envelope JSON, <code>module.exports</code>, dan mock seam untuk regression test.</p>
+          <p>Header standar, <code>http()</code> berbasis <code>curl.exe</code> dengan sentinel, rate limiter, <code>Retry-After</code> plus exponential backoff dan jitter, <code>API_BASE</code> dari hasil recon, input tervalidasi dan ter-escape, CLI <code>--help</code>, ringkasan, envelope JSON, <code>module.exports</code>, dan mock seam untuk regression test. Bisa langsung ditanam dengan <code>--tls-profile</code> dan <code>--curl-bin</code>.</p>
         </article>
         <article class="cap-row" data-reveal>
           <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg></span>
@@ -1456,12 +1481,12 @@ td.premium .cell { color: var(--text); }
 
             <tr class="group-row"><th colspan="3" scope="colgroup">Toolkit &amp; verifikasi</th></tr>
             <tr>
-              <td class="feature">Toolkit otomatis: <code>recon.js</code>, <code>scaffold.js</code>, <code>smoke.js</code>, <code>check-headers.js</code></td>
+              <td class="feature">Toolkit otomatis: <code>recon.js</code>, <code>harvest.js</code>, <code>tls-setup.js</code>, <code>scaffold.js</code>, <code>smoke.js</code>, <code>check-headers.js</code></td>
               <td data-label="Free"><span class="cell cell-lock"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span>Tidak ada, alur manual</span></span></td>
               <td class="premium" data-label="Premium"><span class="cell cell-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Termasuk</span></span></td>
             </tr>
             <tr>
-              <td class="feature">Template scraper dan 7 referensi lengkap</td>
+              <td class="feature">Template scraper dan 8 referensi lengkap</td>
               <td data-label="Free"><span class="cell cell-lock"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span>Tidak ada</span></span></td>
               <td class="premium" data-label="Premium"><span class="cell cell-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Termasuk</span></span></td>
             </tr>
@@ -1475,17 +1500,37 @@ td.premium .cell { color: var(--text); }
             <tr>
               <td class="feature">Proteksi dasar: header, cookie dari user, token halaman, retry, <code>--resolve</code></td>
               <td data-label="Free"><span class="cell cell-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Termasuk</span></span></td>
-              <td class="premium" data-label="Premium"><span class="cell cell-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Termasuk</span></span></td>
+              <td class="premium" data-label="Premium"><span class="cell cell-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Termasuk, plus rate limiter dan <code>Retry-After</code> + backoff otomatis di <code>http()</code></span></span></td>
             </tr>
             <tr>
               <td class="feature">Bypass Turnstile dan Cloudflare challenge via browser</td>
               <td data-label="Free"><span class="cell cell-lock"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span>Terkunci</span></span></td>
-              <td class="premium" data-label="Premium"><span class="cell cell-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Termasuk</span></span></td>
+              <td class="premium" data-label="Premium"><span class="cell cell-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Termasuk, plus <code>harvest.js</code> untuk panen cookie + UA, <code>--stealth</code>, <code>--spoof-fingerprint</code>, dan <code>--cdp</code></span></span></td>
+            </tr>
+            <tr>
+              <td class="feature">TLS, JA3/JA4, dan HTTP/2 fingerprint spoof via curl-impersonate</td>
+              <td data-label="Free"><span class="cell cell-lock"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span>Terkunci</span></span></td>
+              <td class="premium" data-label="Premium"><span class="cell cell-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Termasuk: <code>tls-setup.js</code>, <code>--tls-profile=chrome152</code>, <code>--curl-bin</code>, env <code>KS_TLS_PROFILE</code></span></span></td>
+            </tr>
+            <tr>
+              <td class="feature">WAF bot manager (Akamai, PerimeterX/HUMAN, DataDome, Imperva, Kasada, AWS WAF, Queue-it) dan GraphQL</td>
+              <td data-label="Free"><span class="cell cell-lock"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span>Terkunci</span></span></td>
+              <td class="premium" data-label="Premium"><span class="cell cell-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Termasuk: deteksi vendor, harvest cookie, stealth dan spoof fingerprint, CDP Chrome asli, TLS profile, cookie jar, header konsisten, GraphQL APQ dan cursor</span></span></td>
+            </tr>
+            <tr>
+              <td class="feature">Bot manager kelas berat (DataDome, Kasada, Akamai, PerimeterX, Imperva)</td>
+              <td data-label="Free"><span class="cell cell-lock"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span>Terkunci</span></span></td>
+              <td class="premium" data-label="Premium"><span class="cell"><span>Ditingkatkan dengan stealth, spoof fingerprint, CDP, dan TLS profile, tapi tidak dijamin lolos. Hasil dilaporkan apa adanya</span></span></td>
             </tr>
             <tr>
               <td class="feature">Signature dinamis API dan app (X-Argus, X-Ladon, X-Gorgon)</td>
               <td data-label="Free"><span class="cell cell-lock"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span>Terkunci</span></span></td>
               <td class="premium" data-label="Premium"><span class="cell cell-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Termasuk</span></span></td>
+            </tr>
+            <tr>
+              <td class="feature">Fallback headless (last resort): Playwright, capture API dari browser, ekstrak DOM, stealth, spoof fingerprint, CDP</td>
+              <td data-label="Free"><span class="cell cell-lock"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span>Terkunci</span></span></td>
+              <td class="premium" data-label="Premium"><span class="cell cell-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Termasuk, plus audit <code>--fingerprint</code></span></span></td>
             </tr>
             <tr>
               <td class="feature">Reverse engineering player: WASM, XOR, PBKDF2, AES</td>
@@ -1561,7 +1606,7 @@ td.premium .cell { color: var(--text); }
             <span class="faq-icon"><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span>
           </summary>
           <div class="faq-a">
-            <p>Edisi free ada di GitHub dan cukup buat scraping data publik standar: recon, scraper satu file, mode dasar, CLI, dan verifikasi basic. Header <code>Developer</code> terkunci <code>Vexalyn Dev</code> dan toolkit otomatis tidak ada. Premium membuka toolkit lengkap, bypass Turnstile dan Cloudflare, signature API dan app, HLS dan ffmpeg, paket mode penuh, header pakai nama kamu, free update 2x, dan support WhatsApp.</p>
+            <p>Edisi free ada di GitHub dan cukup buat scraping data publik standar: recon, scraper satu file, mode dasar, CLI, dan verifikasi basic. Header <code>Developer</code> terkunci <code>Vexalyn Dev</code> dan toolkit otomatis tidak ada. Premium membuka toolkit lengkap, bypass Turnstile, Cloudflare, dan WAF bot manager lewat <code>harvest.js</code>, TLS/JA3 spoof via curl-impersonate, stealth dan spoof fingerprint plus CDP Chrome asli, signature API dan app, HLS dan ffmpeg, paket mode penuh, header pakai nama kamu, free update 2x, dan support WhatsApp.</p>
           </div>
         </details>
         <details class="faq-item" name="faq">
@@ -1588,7 +1633,7 @@ td.premium .cell { color: var(--text); }
             <span class="faq-icon"><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span>
           </summary>
           <div class="faq-a">
-            <p>Untuk toolkit tidak. <code>recon.js</code>, <code>scaffold.js</code>, <code>smoke.js</code>, dan <code>check-headers.js</code> cuma pakai Node.js built-in dan <code>curl.exe</code>. Playwright baru dibutuhkan kalau target memakai Turnstile atau Cloudflare challenge dan sesi browser perlu diambil.</p>
+            <p>Untuk toolkit tidak. <code>recon.js</code>, <code>scaffold.js</code>, <code>smoke.js</code>, dan <code>check-headers.js</code> cuma pakai Node.js built-in dan <code>curl.exe</code>. Playwright baru dibutuhkan di <code>harvest.js</code> dan jalur fallback headless: target memakai Turnstile/Cloudflare challenge, WAF bot manager, fingerprint browser, atau datanya cuma ada di DOM hasil render. Pasang dengan <code>npm i playwright</code> lalu <code>npx playwright install chromium</code>. Plugin <code>playwright-extra</code> dan <code>puppeteer-extra-plugin-stealth</code> opsional; kalau tidak ada, <code>--stealth</code> pakai init script bawaan. Untuk TLS/JA3 spoof, <code>tls-setup.js</code> mengunduh curl-impersonate resmi ke folder temp, bukan paket npm.</p>
           </div>
         </details>
         <details class="faq-item" name="faq">
@@ -1607,6 +1652,24 @@ td.premium .cell { color: var(--text); }
           </summary>
           <div class="faq-a">
             <p>Tidak. Header edisi free terkunci <code>Vexalyn Dev</code> dan banner CLI memakai <code>Vexalyn Developer</code>. Kalau mau header dan banner pakai nama developer kamu sendiri, ambil versi premium. Credit toolkit di envelope JSON tetap <code>Vexalyn Developer</code> di kedua edisi.</p>
+          </div>
+        </details>
+        <details class="faq-item" name="faq">
+          <summary>
+            <span>Apa itu TLS/JA3 spoof dan kenapa butuh curl-impersonate?</span>
+            <span class="faq-icon"><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span>
+          </summary>
+          <div class="faq-a">
+            <p>Sebagian WAF membaca sidik jari TLS handshake (JA3/JA4) dan setelan HTTP/2, bukan cuma header. <code>curl.exe</code> standar punya sidik jari sendiri yang beda dari Chrome. <code>tls-setup.js</code> mengunduh curl-impersonate resmi ke <code>%TEMP%\ks-curl-impersonate</code>, lalu scraper dijalankan dengan <code>--tls=chrome152</code> supaya <code>http()</code> memakai profil TLS Chrome. Ini bukan jaminan lolos bot manager kelas berat; kalau masih 403, agen eskalasi ke CDP atau headless lalu lapor jujur.</p>
+          </div>
+        </details>
+        <details class="faq-item" name="faq">
+          <summary>
+            <span>Kalau target pakai WAF bot manager seperti Akamai atau DataDome?</span>
+            <span class="faq-icon"><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span>
+          </summary>
+          <div class="faq-a">
+            <p>Response didiagnosis dulu dengan <code>recon.js</code> untuk mengenali vendornya. Cookie WAF tidak dikarang manual: <code>harvest.js</code> membuka target di browser asli, menunggu challenge lewat, lalu cookie dan UA yang sama dipakai di <code>http()</code> dengan IP yang sama. Untuk target yang memeriksa fingerprint, ada <code>--stealth</code>, <code>--spoof-fingerprint</code> dengan seed tetap, <code>--cdp</code> ke Chrome asli milik user, dan TLS profile Chrome. Sensor kelas berat seperti DataDome, Kasada, Akamai, PerimeterX, dan Imperva tetap tidak dijamin lolos. Kalau masih 403, agen eskalasi ke fallback headless dan melapor apa adanya. DRM dan paywall tetap tidak disentuh.</p>
           </div>
         </details>
         <details class="faq-item" name="faq">
@@ -1698,6 +1761,7 @@ td.premium .cell { color: var(--text); }
       <p class="footer-tagline">Build &bull; Scrape &bull; Automate</p>
       <div class="footer-meta">
         <span><strong>/King-Scraper</strong> | 2026</span>
+        <span>Skill v2.0.0</span>
         <span>/king-scraper by vexalyn</span>
       </div>
     </div>
