@@ -6,7 +6,7 @@
 <title>King Scraper | Skill Web Scraping Node.js untuk Agen AI - /King-Scraper</title>
 <meta name="description" content="Skill scraping Node.js untuk agen AI. Recon, bypass Turnstile dan Cloudflare, signature API, HLS, verifikasi live. Free di GitHub, premium via WhatsApp.">
 <meta name="theme-color" content="#07060c">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='1' y='1' width='38' height='38' rx='11' fill='%2317102c'/%3E%3Crect x='16.7' y='6.6' width='6.6' height='10.2' rx='3.3' fill='%23d9c8ff'/%3E%3Cpath d='M16.3 16.4h7.4L32 29.1H8L16.3 16.4Z' fill='%23d9c8ff' stroke='%23d9c8ff' stroke-width='2.6' stroke-linejoin='round'/%3E%3Cpath d='M10.7 30.1H29.3A1.5 1.5 0 0 1 30.8 31.6V32.2A1.5 1.5 0 0 1 29.3 33.7H22.4L20 31.2L17.6 33.7H10.7A1.5 1.5 0 0 1 9.2 32.2V31.6A1.5 1.5 0 0 1 10.7 30.1Z' fill='%23ffffff'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
@@ -184,7 +184,7 @@ code { font-family: var(--mono); }
 }
 .site-header.is-scrolled .header-inner::after { opacity: 0.7; }
 .brand { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 11px; min-height: 44px; }
-.brand-mark { width: 34px; height: 34px; color: var(--accent); filter: drop-shadow(0 4px 14px rgba(124, 77, 255, 0.45)); transition: transform 0.3s var(--ease); }
+.brand-mark { width: 34px; height: 34px; object-fit: contain; filter: drop-shadow(0 4px 14px rgba(124, 77, 255, 0.45)); transition: transform 0.3s var(--ease); }
 .brand:hover .brand-mark { transform: rotate(-6deg) scale(1.06); }
 .brand-name { font-size: 1.06rem; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
 .brand-slash { color: var(--accent-soft); font-weight: 700; }
@@ -300,7 +300,7 @@ code { font-family: var(--mono); }
   font-size: 0.66rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; line-height: 1.5; white-space: nowrap;
 }
 .hero-features .tag-edition.is-soft { border-color: var(--line); background: #171226; color: var(--text-soft); }
-.hero-features span { display: block; margin-top: 2px; font-size: 0.86rem; line-height: 1.45; color: var(--text-muted); }
+.hero-features div > span { display: block; margin-top: 2px; font-size: 0.86rem; line-height: 1.45; color: var(--text-muted); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* Hero visual */
@@ -434,7 +434,7 @@ code { font-family: var(--mono); }
 .benefits-grid li:hover .benefit-icon { transform: translateY(-2px) scale(1.06); border-color: var(--accent); box-shadow: 0 8px 20px -8px rgba(166, 120, 255, 0.55); }
 .benefit-icon .icon { width: 19px; height: 19px; }
 .benefits-grid strong { display: block; font-size: 0.87rem; font-weight: 700; line-height: 1.35; }
-.benefits-grid span { display: block; font-size: 0.76rem; line-height: 1.4; color: var(--text-muted); }
+.benefits-grid div > span { display: block; font-size: 0.76rem; line-height: 1.4; color: var(--text-muted); }
 
 /* How it works */
 .how { padding-block: clamp(64px, 8vw, 112px); border-top: 1px solid var(--line-soft); }
@@ -999,7 +999,7 @@ td.premium .cell { color: var(--text); }
 <header class="site-header" id="top">
   <div class="container header-inner">
     <a class="brand" href="#top" aria-label="/King-Scraper, kembali ke atas">
-      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><use href="#i-brand"/></svg>
+      <img class="brand-mark" src="logo.png" alt="">
       <span class="brand-name"><span class="brand-slash">/</span>King-Scraper</span>
     </a>
     <nav class="site-nav" aria-label="Navigasi utama">
@@ -1325,12 +1325,12 @@ td.premium .cell { color: var(--text); }
           <h3 id="proteksi-title">Kalau target pasang challenge, agen punya urutan sendiri.</h3>
           <p>Proteksi tidak diserang asal pakai browser. Response didiagnosis dulu dari header, status, dan body, lalu agen naik dari level paling ringan yang cukup. Browser dan TLS profile baru dipakai kalau challenge memang tidak bisa dilewati dengan header atau token.</p>
           <ul class="cap-points">
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><code>recon.js</code> mendeteksi Cloudflare challenge, Turnstile, Akamai, PerimeterX/HUMAN, DataDome, Imperva, Kasada, AWS WAF, Queue-it, rate limit, dan endpoint GraphQL, lalu memberi rekomendasi level.</span></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><code>harvest.js</code> membuka target dengan Playwright dan persistent profile, menunggu challenge lewat, lalu menyimpan cookie + UA ke file temp dan menguji ulang lewat curl. Cookie buatan browser dipakai di <code>http()</code> dengan IP dan UA yang sama.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><code>recon.js</code> mendeteksi Cloudflare challenge, Turnstile, Akamai, PerimeterX/HUMAN, DataDome, Imperva, Kasada, AWS WAF, Queue-it, rate limit, dan endpoint GraphQL dengan probe terbatas (<code>--graphql-max</code>, <code>--graphql-timeout</code>, <code>--no-graphql</code>), lalu memberi rekomendasi level.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><code>harvest.js</code> membuka target dengan Playwright dan persistent profile, menunggu challenge lewat dengan bukti halaman bersih, lalu menyimpan cookie yang relevan untuk URL target dan URL final plus UA ke file temp, dan menguji ulang lewat curl. Status challenge dilaporkan jujur: <code>challenge_verified</code>, <code>challenge_not_detected</code>, atau <code>challenge_still_present</code>. Cookie buatan browser dipakai di <code>http()</code> dengan IP dan UA yang sama.</span></li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Anti-detect: <code>--stealth</code> menutup <code>navigator.webdriver</code>, <code>HeadlessChrome</code>, dan renderer WebGL software; <code>--spoof-fingerprint</code> menyamakan platform, hardware, WebGL, plus noise canvas dan audio dari seed tetap; <code>--fingerprint</code> mengaudit hasilnya. <code>--cdp</code> memakai Chrome asli milik user tanpa menutup browsernya.</span></li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>TLS dan HTTP/2 fingerprint: <code>tls-setup.js</code> mengunduh curl-impersonate resmi, lalu <code>http()</code> memakai <code>--tls=chrome152</code> supaya JA3/JA4 dan urutan header lebih mirip Chrome. Tanpa flag itu, perilaku curl tetap sama.</span></li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Signature API dan app: X-Argus, X-Ladon, X-Gorgon, HMAC/RSA custom, signed API, lengkap dengan hooking <code>fetch</code>, <code>XHR</code>, dan <code>crypto.subtle</code> plus test vector.</span></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Rate limit dihormati: <code>Retry-After</code>, exponential backoff plus jitter, dan rate limiter di <code>http()</code>. Cookie, token, dan secret disimpan di env atau file temp, tidak di-hardcode ke source.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Rate limit dihormati: <code>Retry-After</code>, exponential backoff plus jitter, dan rate limiter di <code>http()</code> yang mengantrekan request paralel lewat <code>paceRequest()</code>. Cookie, token, dan secret disimpan di env atau file temp, tidak di-hardcode ke source.</span></li>
           </ul>
           <p class="cap-note">Batas jujur: stealth, spoof fingerprint, CDP, dan TLS profile membantu banyak WAF, tapi sensor bot manager kelas berat seperti DataDome, Kasada, Akamai, PerimeterX, dan Imperva tidak dijamin lolos. Kalau tetap ditolak, agen melapor apa adanya.</p>
         </div>
@@ -1356,7 +1356,7 @@ td.premium .cell { color: var(--text); }
             <h3>Recon &amp; discovery</h3>
             <span class="cap-file">recon.js</span> <span class="cap-file">free + premium</span>
           </div>
-          <p>Probe read-only ke home, <code>robots.txt</code>, <code>sitemap.xml</code>, dan endpoint kandidat. Agen mendeteksi stack (SvelteKit, Next.js, Nuxt, WordPress, Shopify), API kandidat, form, script, media, navigasi, sampai proteksi dari header + status + body (Cloudflare, Turnstile, Akamai, PerimeterX/HUMAN, DataDome, Imperva, Kasada, AWS WAF, Queue-it, rate limit) plus probe endpoint GraphQL dan rekomendasi level.</p>
+          <p>Probe read-only ke home, <code>robots.txt</code>, <code>sitemap.xml</code>, dan endpoint kandidat. Agen mendeteksi stack (SvelteKit, Next.js, Nuxt, WordPress, Shopify), API kandidat, form, script, media, navigasi, sampai proteksi dari header + status + body (Cloudflare, Turnstile, Akamai, PerimeterX/HUMAN, DataDome, Imperva, Kasada, AWS WAF, Queue-it, rate limit) plus probe endpoint GraphQL yang dibatasi jumlah kandidat dan timeout per probe, <code>--resolve</code> yang mengikuti port URL, dan rekomendasi level.</p>
         </article>
         <article class="cap-row" data-reveal>
           <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
@@ -1364,7 +1364,7 @@ td.premium .cell { color: var(--text); }
             <h3>Panen cookie, stealth, dan CDP</h3>
             <span class="cap-file">harvest.js</span> <span class="cap-file">premium</span>
           </div>
-          <p>Playwright headed dengan persistent profile, channel Chrome atau Edge, menunggu challenge lewat, lalu menyimpan <code>cookie_header</code> dan <code>user_agent</code> ke file temp. Sesi diuji ulang lewat curl, dan mode <code>--check</code> mengecek sesi tersimpan tanpa membuka browser. Opsi <code>--stealth</code>, <code>--spoof-fingerprint</code> (seed dan preset tersimpan di profil), <code>--fingerprint</code> untuk audit, dan <code>--cdp</code> ke Chrome asli milik user.</p>
+          <p>Playwright headed dengan persistent profile, channel Chrome atau Edge, menunggu challenge lewat, lalu menyimpan <code>cookie_header</code> dan <code>user_agent</code> ke file temp. Cookie yang diekspor cuma untuk scope URL target dan URL final (tercatat di <code>cookie_scope</code>), dengan status challenge jujur (<code>challenge_verified</code>, <code>challenge_not_detected</code>, <code>challenge_still_present</code>) plus bukti di <code>challenge_evidence</code>. Sesi diuji ulang lewat curl, dan mode <code>--check</code> mengecek sesi tersimpan tanpa membuka browser. Opsi <code>--stealth</code>, <code>--spoof-fingerprint</code> (seed dan preset tersimpan di profil), <code>--fingerprint</code> untuk audit, dan <code>--cdp</code> ke Chrome asli milik user.</p>
         </article>
         <article class="cap-row" data-reveal>
           <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
@@ -1380,7 +1380,7 @@ td.premium .cell { color: var(--text); }
             <h3>Scraper satu file yang rapi</h3>
             <span class="cap-file">scaffold.js</span> <span class="cap-file">premium</span>
           </div>
-          <p>Header standar, <code>http()</code> berbasis <code>curl.exe</code> dengan sentinel, rate limiter, <code>Retry-After</code> plus exponential backoff dan jitter, <code>API_BASE</code> dari hasil recon, input tervalidasi dan ter-escape, CLI <code>--help</code>, ringkasan, envelope JSON, <code>module.exports</code>, dan mock seam untuk regression test. Bisa langsung ditanam dengan <code>--tls-profile</code> dan <code>--curl-bin</code>.</p>
+          <p>Header standar, <code>http()</code> berbasis <code>curl.exe</code> dengan sentinel, rate limiter serial yang tetap berjarak saat request paralel, <code>Retry-After</code> plus exponential backoff dan jitter, <code>API_BASE</code> dari hasil recon, input tervalidasi dan ter-escape, CLI <code>--help</code>, ringkasan, envelope JSON, <code>module.exports</code>, dan mock seam untuk regression test. Bisa langsung ditanam dengan <code>--tls-profile</code> dan <code>--curl-bin</code>.</p>
         </article>
         <article class="cap-row" data-reveal>
           <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg></span>
@@ -1505,7 +1505,7 @@ td.premium .cell { color: var(--text); }
             <tr>
               <td class="feature">Bypass Turnstile dan Cloudflare challenge via browser</td>
               <td data-label="Free"><span class="cell cell-lock"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span>Terkunci</span></span></td>
-              <td class="premium" data-label="Premium"><span class="cell cell-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Termasuk, plus <code>harvest.js</code> untuk panen cookie + UA, <code>--stealth</code>, <code>--spoof-fingerprint</code>, dan <code>--cdp</code></span></span></td>
+              <td class="premium" data-label="Premium"><span class="cell cell-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Termasuk, plus <code>harvest.js</code> untuk panen cookie ter-scope dan UA, status challenge berbukti, <code>--stealth</code>, <code>--spoof-fingerprint</code>, dan <code>--cdp</code></span></span></td>
             </tr>
             <tr>
               <td class="feature">TLS, JA3/JA4, dan HTTP/2 fingerprint spoof via curl-impersonate</td>
@@ -1633,7 +1633,7 @@ td.premium .cell { color: var(--text); }
             <span class="faq-icon"><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span>
           </summary>
           <div class="faq-a">
-            <p>Untuk toolkit tidak. <code>recon.js</code>, <code>scaffold.js</code>, <code>smoke.js</code>, dan <code>check-headers.js</code> cuma pakai Node.js built-in dan <code>curl.exe</code>. Playwright baru dibutuhkan di <code>harvest.js</code> dan jalur fallback headless: target memakai Turnstile/Cloudflare challenge, WAF bot manager, fingerprint browser, atau datanya cuma ada di DOM hasil render. Pasang dengan <code>npm i playwright</code> lalu <code>npx playwright install chromium</code>. Plugin <code>playwright-extra</code> dan <code>puppeteer-extra-plugin-stealth</code> opsional; kalau tidak ada, <code>--stealth</code> pakai init script bawaan. Untuk TLS/JA3 spoof, <code>tls-setup.js</code> mengunduh curl-impersonate resmi ke folder temp, bukan paket npm.</p>
+            <p>Untuk toolkit tidak. <code>recon.js</code>, <code>scaffold.js</code>, <code>smoke.js</code>, dan <code>check-headers.js</code> cuma pakai Node.js built-in dan <code>curl.exe</code>. Playwright baru dibutuhkan di <code>harvest.js</code> dan jalur fallback headless: target memakai Turnstile/Cloudflare challenge, WAF bot manager, fingerprint browser, atau datanya cuma ada di DOM hasil render. Pasang dengan <code>npm i playwright</code> lalu <code>npx playwright install chromium</code>. Plugin <code>playwright-extra</code> dan <code>puppeteer-extra-plugin-stealth</code> opsional; kalau tidak ada, <code>--stealth</code> pakai init script bawaan. Untuk TLS/JA3 spoof, <code>tls-setup.js</code> mengunduh curl-impersonate resmi ke folder temp, bukan paket npm. Semua script toolkit memakai aturan exit code yang sama: 0 untuk sukses atau <code>--help</code>, 2 untuk argumen salah, 1 untuk gagal runtime atau network, dengan pesan <code>[X]</code> ke stderr dan JSON error saat <code>--json</code>.</p>
           </div>
         </details>
         <details class="faq-item" name="faq">
@@ -1669,7 +1669,7 @@ td.premium .cell { color: var(--text); }
             <span class="faq-icon"><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span>
           </summary>
           <div class="faq-a">
-            <p>Response didiagnosis dulu dengan <code>recon.js</code> untuk mengenali vendornya. Cookie WAF tidak dikarang manual: <code>harvest.js</code> membuka target di browser asli, menunggu challenge lewat, lalu cookie dan UA yang sama dipakai di <code>http()</code> dengan IP yang sama. Untuk target yang memeriksa fingerprint, ada <code>--stealth</code>, <code>--spoof-fingerprint</code> dengan seed tetap, <code>--cdp</code> ke Chrome asli milik user, dan TLS profile Chrome. Sensor kelas berat seperti DataDome, Kasada, Akamai, PerimeterX, dan Imperva tetap tidak dijamin lolos. Kalau masih 403, agen eskalasi ke fallback headless dan melapor apa adanya. DRM dan paywall tetap tidak disentuh.</p>
+            <p>Response didiagnosis dulu dengan <code>recon.js</code> untuk mengenali vendornya. Cookie WAF tidak dikarang manual: <code>harvest.js</code> membuka target di browser asli, menunggu challenge lewat, lalu cookie yang relevan untuk URL target dan URL final plus UA dipakai di <code>http()</code> dengan IP yang sama. Status challenge dilaporkan jujur, dan <code>harvest.js</code> exit 0 hanya kalau statusnya <code>challenge_verified</code>, yaitu halaman bersih plus tes curl lolos. Untuk target yang memeriksa fingerprint, ada <code>--stealth</code>, <code>--spoof-fingerprint</code> dengan seed tetap, <code>--cdp</code> ke Chrome asli milik user, dan TLS profile Chrome. Sensor kelas berat seperti DataDome, Kasada, Akamai, PerimeterX, dan Imperva tetap tidak dijamin lolos. Kalau masih 403, agen eskalasi ke fallback headless dan melapor apa adanya. DRM dan paywall tetap tidak disentuh.</p>
           </div>
         </details>
         <details class="faq-item" name="faq">
@@ -1713,7 +1713,7 @@ td.premium .cell { color: var(--text); }
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="brand" href="#top" aria-label="/King-Scraper, kembali ke atas">
-          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><use href="#i-brand"/></svg>
+          <img class="brand-mark" src="logo.png" alt="">
           <span class="brand-name"><span class="brand-slash">/</span>King-Scraper</span>
         </a>
         <p>Skill web scraping Node.js untuk agen AI. Recon dulu, pahami target, bangun scraper satu file, lalu verifikasi live sebelum ngaku beres.</p>
@@ -1778,7 +1778,7 @@ td.premium .cell { color: var(--text); }
       </span>
     </a>
     <div class="bar-brand" aria-hidden="true">
-      <svg class="brand-mark" viewBox="0 0 40 40"><use href="#i-brand"/></svg>
+      <img class="brand-mark" src="logo.png" alt="">
       <div>
         <strong><span class="brand-slash">/</span>King-Scraper</strong>
         <small>King Scraper Premium</small>
